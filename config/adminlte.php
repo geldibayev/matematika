@@ -309,6 +309,11 @@ return [
         ],
         ['header' => 'PROFIL SAZLAMALARÍ'],
         [
+            'text' => 'Paydalanıwshılar',
+            'url'  => '#',
+            'icon' => 'fas fa-fw fa-users',
+        ],
+        [
             'text' => 'Profil',
             'url'  => '#',
             'icon' => 'fas fa-fw fa-user',
