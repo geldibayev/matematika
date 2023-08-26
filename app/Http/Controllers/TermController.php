@@ -13,7 +13,8 @@ class TermController extends Controller
      */
     public function index()
     {
-        //
+        $data['terms'] = Term::all();
+        return view('admin.term.index', $data);
     }
 
     /**

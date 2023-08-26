@@ -1,0 +1,53 @@
+@extends('adminlte::page')
+
+@section('title', 'Nomlanishlar')
+@section('plugins.Datatables', true)
+@section('content_header')
+    <div class="d-flex justify-content-between">
+        <h1>Terminler dizimi</h1>
+        <a href="{{ route('term.create') }}" class="btn btn-primary">+ Jaratiw</a>
+    </div>
+@endsection
+
+@section('content')
+    @php
+        $heads = [
+            'ID',
+            'Termin atı',
+            'Jaratılǵan sáne sana',
+            'Aqırǵı jańalanǵan sáne',
+            ['label' => 'Ámeller', 'no-export' => true, 'width' => 6],
+        ];
+
+        $config = [
+            'order' => [[0, 'asc']],
+            'columns' => [null, null, null, null, ['orderable' => false]],
+            'language' => config('datatable')
+        ];
+    @endphp
+    <x-adminlte-datatable id="table" :heads="$heads" :config="$config" theme="light" striped hoverable bordered>
+        @foreach($terms as $row)
+            <tr>
+                <td>{{ $row->id }}</td>
+                <td>{{ $row->naming }}</td>
+                <td>{{ $row->created_at->format('d.m.Y') }}</td>
+                <td>{{ $row->updated_at->format('d.m.Y') }}</td>
+                <td>
+                    <div class="d-flex">
+                        <a href="{{ route('term.edit', $row->id) }}"
+                           class="btn btn-xs btn-warning text-white mx-1 p-1" title="O‘zgartirish"><i
+                                class="fa fa-lg fa-fw fa-pen"></i></a>
+                        <form action="{{ route('term.destroy', $row->id) }}" method="post"
+                              onclick="return confirm('Ma‘lumotni o‘chirishni xohlaysizmi?')">
+                            @csrf
+                            @method('delete')
+                            <button type="submit" class="btn btn-xs btn-danger text-white mx-1 p-1"><i
+                                    class="fa fa-lg fa-fw fa-trash"></i></button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        @endforeach
+    </x-adminlte-datatable>
+@endsection
+

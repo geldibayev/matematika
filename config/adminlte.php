@@ -304,7 +304,7 @@ return [
         ['header' => 'TERMENINLER'],
         [
             'text' => 'Terminler dizimi',
-            'url'  => '#',
+            'url'  => 'admin/term',
             'icon' => 'fas fa-square-root-alt',
         ],
         ['header' => 'PROFIL SAZLAMALARÍ'],
