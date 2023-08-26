@@ -1,6 +1,6 @@
 @extends('adminlte::page')
 
-@section('title', 'Nomlanishlar')
+@section('title', 'Terminler dizimi')
 @section('plugins.Datatables', true)
 @section('content_header')
     <div class="d-flex justify-content-between">
@@ -29,7 +29,7 @@
         @foreach($terms as $row)
             <tr>
                 <td>{{ $row->id }}</td>
-                <td>{{ $row->naming }}</td>
+                <td>{{ $row->term_qq }}</td>
                 <td>{{ $row->created_at->format('d.m.Y') }}</td>
                 <td>{{ $row->updated_at->format('d.m.Y') }}</td>
                 <td>

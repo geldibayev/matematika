@@ -22,7 +22,7 @@ class TermController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.term.create');
     }
 
     /**
