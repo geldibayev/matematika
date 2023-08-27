@@ -22,8 +22,8 @@
 
         $config = [
             'order' => [[0, 'asc']],
-            'columns' => [null, null, null, null, ['orderable' => false]],
-            'language' => config('datatable')
+            'columns' => [null, null, null, null, null, ['orderable' => false]],
+            'language' => config('datatable'),
         ];
     @endphp
     <x-adminlte-datatable id="table" :heads="$heads" :config="$config" theme="light" striped hoverable bordered>
@@ -32,8 +32,8 @@
                 <td>{{ $row->id }}</td>
                 <td>{{ $row->term_qq }}</td>
                 <td>{{ $row->category->category_name }}</td>
-                <td>{{ $row->created_at->format('d.m.Y') }}</td>
-                <td>{{ $row->updated_at->format('d.m.Y') }}</td>
+                <td>{{ $row->created_at->format('d.m.Y, H:i:s') }}</td>
+                <td>{{ $row->updated_at->format('d.m.Y, H:i:s') }}</td>
                 <td>
                     <div class="d-flex">
                         <a href="{{ route('term.edit', $row->id) }}"
