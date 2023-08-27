@@ -14,6 +14,7 @@
         $heads = [
             'ID',
             'Termin atı',
+            'Kategoriyası',
             'Jaratılǵan sáne sana',
             'Aqırǵı jańalanǵan sáne',
             ['label' => 'Ámeller', 'no-export' => true, 'width' => 6],
@@ -30,19 +31,23 @@
             <tr>
                 <td>{{ $row->id }}</td>
                 <td>{{ $row->term_qq }}</td>
+                <td>{{ $row->category->category_name }}</td>
                 <td>{{ $row->created_at->format('d.m.Y') }}</td>
                 <td>{{ $row->updated_at->format('d.m.Y') }}</td>
                 <td>
                     <div class="d-flex">
                         <a href="{{ route('term.edit', $row->id) }}"
                            class="btn btn-xs btn-warning text-white mx-1 p-1" title="O‘zgartirish"><i
-                                class="fa fa-lg fa-fw fa-pen"></i></a>
+                                class="fa fa-lg pt-1 fa-pen"></i></a>
+                        <a href="{{ route('term.show', $row->id) }}"
+                           class="btn btn-xs btn-info text-white mx-1 p-1" title="O‘zgartirish"><i
+                                class="fa fa-lg pt-1 fa-eye"></i></a>
                         <form action="{{ route('term.destroy', $row->id) }}" method="post"
                               onclick="return confirm('Ma‘lumotni o‘chirishni xohlaysizmi?')">
                             @csrf
                             @method('delete')
                             <button type="submit" class="btn btn-xs btn-danger text-white mx-1 p-1"><i
-                                    class="fa fa-lg fa-fw fa-trash"></i></button>
+                                    class="fa fa-lg pt-1 fa-trash"></i></button>
                         </form>
                     </div>
                 </td>
