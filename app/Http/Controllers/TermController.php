@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Term;
 use App\Http\Requests\StoreTermRequest;
 use App\Http\Requests\UpdateTermRequest;
+use App\Models\TermCategory;
 
 class TermController extends Controller
 {
@@ -22,7 +23,8 @@ class TermController extends Controller
      */
     public function create()
     {
-        return view('admin.term.create');
+        $data['categories'] = TermCategory::all();
+        return view('admin.term.create', $data);
     }
 
     /**

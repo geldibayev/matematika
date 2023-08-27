@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('terms', function (Blueprint $table) {
             $table->id();
             $table->string('term_qq')->unique();
-            $table->string('term_uz')->unique();
             $table->string('term_ru')->unique();
+            $table->string('term_en')->unique();
             $table->mediumText('katex');
             $table->string('img')->nullable();
             $table->foreignId('category_id')->constrained('term_categories');
