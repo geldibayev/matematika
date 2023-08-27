@@ -10,34 +10,39 @@
                 <div class="row">
                     <x-adminlte-input name="term_qq" label="Termin qaraqalpaq tilinde:" placeholder="Mısalı: AKSIOMA"
                                       value="{{ old('term_qq') }}"
-                                      fgroup-class="col-md-6" class="{{ $errors->has('term_qq') ? 'is-invalid' : '' }}"/>
+                                      fgroup-class="col-md-6"
+                                      class="{{ $errors->has('term_qq') ? 'is-invalid' : '' }}"/>
                     <x-adminlte-input name="term_ru" label="Termin rus tilinde:" placeholder="Mısalı: AKSIOMA"
                                       value="{{ old('term_ru') }}"
-                                      fgroup-class="col-md-6" class="{{ $errors->has('term_ru') ? 'is-invalid' : '' }}"/>
+                                      fgroup-class="col-md-6"
+                                      class="{{ $errors->has('term_ru') ? 'is-invalid' : '' }}"/>
                     <x-adminlte-input name="term_en" label="Termin anglichan tilinde:" placeholder="Mısalı: AKSIOMA"
                                       value="{{ old('term_en') }}"
-                                      fgroup-class="col-md-6" class="{{ $errors->has('term_en') ? 'is-invalid' : '' }}"/>
-                    <x-adminlte-select2 name="category_id" label="Termin tiyisli bolǵan kategoriyanı saylań:"
-                                        fgroup-class="col-md-6" data-placeholder="Saylań ...">
+                                      fgroup-class="col-md-6"
+                                      class="{{ $errors->has('term_en') ? 'is-invalid' : '' }}"/>
+                    <x-adminlte-select2 name="category_id" label="Kategoriyanı saylań:"
+                                        fgroup-class="col-md-3" data-placeholder="Saylań ...">
                         <option/>
                         @foreach($categories as $category)
                             <option value="{{ $category->id }}">{{ $category->category_name }}</option>
                         @endforeach
                     </x-adminlte-select2>
+                    <x-adminlte-input-file name="img" igroup-size="md" label="Súwret" fgroup-class="col-md-3"
+                                           placeholder="Súwret saylań ...">
+                        <x-slot name="prependSlot">
+                            <div class="input-group-text bg-primary">
+                                <i class="fas fa-upload"></i>
+                            </div>
+                        </x-slot>
+                    </x-adminlte-input-file>
                 </div>
                 <div class="row">
-                    <x-adminlte-textarea name="katex" label="Tiykarǵı tekstti kiritiń:" fgroup-class="col-md-12"
-                                         placeholder="Tiykarǵı tekstti kiritiń"/>
+                    <x-adminlte-textarea name="katex" rows=10 label="Tiykarǵı tekstti kiritiń:" fgroup-class="col-md-12"
+                                         placeholder="Tiykarǵı tekstti kiritiń"></x-adminlte-textarea>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <x-adminlte-input-file name="img" igroup-size="md" placeholder="Súwret saylań ...">
-                            <x-slot name="prependSlot">
-                                <div class="input-group-text bg-primary">
-                                    <i class="fas fa-upload"></i>
-                                </div>
-                            </x-slot>
-                        </x-adminlte-input-file>
+
                     </div>
                 </div>
                 <div class="row">

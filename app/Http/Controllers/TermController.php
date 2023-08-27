@@ -61,7 +61,8 @@ class TermController extends Controller
      */
     public function update(UpdateTermRequest $request, Term $term)
     {
-        //
+        $term->update($request->except('_tekon'));
+        return redirect(route('term.index'));
     }
 
     /**
