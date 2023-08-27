@@ -32,7 +32,7 @@ class TermController extends Controller
      */
     public function store(StoreTermRequest $request)
     {
-        //
+        return 1;
     }
 
     /**

@@ -10,13 +10,13 @@
                                   value="{{ old('term_qq') }}"
                                   fgroup-class="col-md-6" class="{{ $errors->has('term_qq') ? 'is-invalid' : '' }}"/>
                 <x-adminlte-input name="term_uz" label="Termin ózbek tilinde:" placeholder="Mısalı: AKSIOMA"
-                                  value="{{ old('term_uz') }}"
+                                  value="{{ old('term_ru') }}"
                                   fgroup-class="col-md-6" class="{{ $errors->has('term_ru') ? 'is-invalid' : '' }}"/>
                 <x-adminlte-input name="term_ru" label="Termin rus tilinde:" placeholder="Mısalı: AKSIOMA"
-                                  value="{{ old('term_ru') }}"
+                                  value="{{ old('term_en') }}"
                                   fgroup-class="col-md-6" class="{{ $errors->has('term_en') ? 'is-invalid' : '' }}"/>
                 <x-adminlte-select2 name="category_id" label="Termin tiyisli bolǵan kategoriyanı saylań:"
-                                  fgroup-class="col-md-6 box-shadow-none">
+                                  fgroup-class="col-md-6 shadow-none">
                     @foreach($categories as $category)
                         <option value="{{ $category->id }}">{{ $category->category_name }}</option>
                     @endforeach
