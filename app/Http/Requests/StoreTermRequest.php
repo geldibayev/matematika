@@ -11,7 +11,7 @@ class StoreTermRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +22,29 @@ class StoreTermRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'term_qq' => 'required|max:255',
+            'term_ru' => 'required|max:255',
+            'term_en' => 'required|max:255',
+            'category_id' => 'required|exists:term_categories,id',
+            'katex' => 'required'
+        ];
+    }
+    /**
+     * Custom message for validation
+     *
+     * @return array
+     */
+    public function messages()
+    {
+        return [
+            'term_qq.required' => 'Maǵlıwmat kiritiliwi shárt',
+            'term_qq.max' => 'Simvollarning maksimal sanı 255',
+            'term_ru.required' => 'Maǵlıwmat kiritiliwi shárt',
+            'term_ru.max' => 'Simvollarning maksimal sanı 255',
+            'term_en.required' => 'Maǵlıwmat kiritiliwi shárt',
+            'term_en.max' => 'Simvollarning maksimal sanı 255',
+            'category_id.required' => 'Maǵlıwmat kiritiliwi shárt',
+            'katex.required' => 'Maǵlıwmat kiritiliwi shárt',
         ];
     }
 }

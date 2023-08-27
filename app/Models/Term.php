@@ -8,4 +8,12 @@ use Illuminate\Database\Eloquent\Model;
 class Term extends Model
 {
     use HasFactory;
+
+    protected $fillable = [
+        'term_qq', 'term_en', 'term_ru', 'katex', 'img', 'category_id', 'user_id'
+    ];
+
+    public function category() {
+        return $this->belongsTo(TermCategory::class);
+    }
 }

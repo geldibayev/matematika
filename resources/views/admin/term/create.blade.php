@@ -2,28 +2,29 @@
 @section('title', 'Termin jaratıw')
 @section('plugins.Select2', true)
 @section('content')
-    <x-adminlte-card class="mt-3" title="Termin jaratıw" theme="primary" icon="fas fa-fw fa-paste">
+    <x-adminlte-card title="Termin jaratıw" theme="primary" icon="fas fa-fw fa-paste">
         <form action="{{ route('term.store') }}" method="post">
             @csrf
             <div class="row">
                 <x-adminlte-input name="term_qq" label="Termin qaraqalpaq tilinde:" placeholder="Mısalı: AKSIOMA"
                                   value="{{ old('term_qq') }}"
                                   fgroup-class="col-md-6" class="{{ $errors->has('term_qq') ? 'is-invalid' : '' }}"/>
-                <x-adminlte-input name="term_uz" label="Termin ózbek tilinde:" placeholder="Mısalı: AKSIOMA"
+                <x-adminlte-input name="term_ru" label="Termin rus tilinde:" placeholder="Mısalı: AKSIOMA"
                                   value="{{ old('term_ru') }}"
                                   fgroup-class="col-md-6" class="{{ $errors->has('term_ru') ? 'is-invalid' : '' }}"/>
-                <x-adminlte-input name="term_ru" label="Termin rus tilinde:" placeholder="Mısalı: AKSIOMA"
+                <x-adminlte-input name="term_en" label="Termin anglichan tilinde:" placeholder="Mısalı: AKSIOMA"
                                   value="{{ old('term_en') }}"
                                   fgroup-class="col-md-6" class="{{ $errors->has('term_en') ? 'is-invalid' : '' }}"/>
                 <x-adminlte-select2 name="category_id" label="Termin tiyisli bolǵan kategoriyanı saylań:"
-                                  fgroup-class="col-md-6 shadow-none">
+                                  fgroup-class="col-md-6" data-placeholder="Saylań ...">
+                        <option/>
                     @foreach($categories as $category)
                         <option value="{{ $category->id }}">{{ $category->category_name }}</option>
                     @endforeach
                 </x-adminlte-select2>
             </div>
             <div class="row">
-                <x-adminlte-textarea name="taBasic" label="Tiykarǵı tekstti kiritiń:" fgroup-class="col-md-12"
+                <x-adminlte-textarea name="katex" label="Tiykarǵı tekstti kiritiń:" fgroup-class="col-md-12"
                                      placeholder="Tiykarǵı tekstti kiritiń"/>
             </div>
             <div class="row">

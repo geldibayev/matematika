@@ -6,6 +6,7 @@ use App\Models\Term;
 use App\Http\Requests\StoreTermRequest;
 use App\Http\Requests\UpdateTermRequest;
 use App\Models\TermCategory;
+use SebastianBergmann\Template\Template;
 
 class TermController extends Controller
 {
@@ -32,7 +33,8 @@ class TermController extends Controller
      */
     public function store(StoreTermRequest $request)
     {
-        return 1;
+        Term::create($request->except('_token'));
+        return redirect(route('term.index'));
     }
 
     /**
