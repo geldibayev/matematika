@@ -28,6 +28,17 @@
                                      placeholder="Tiykarǵı tekstti kiritiń"/>
             </div>
             <div class="row">
+                <div class="col-md-12">
+                    <x-adminlte-input-file name="img" igroup-size="md" placeholder="Súwret saylań ...">
+                        <x-slot name="prependSlot">
+                            <div class="input-group-text bg-lightblue">
+                                <i class="fas fa-upload"></i>
+                            </div>
+                        </x-slot>
+                    </x-adminlte-input-file>
+                </div>
+            </div>
+            <div class="row">
                 <div class="col-4 offset-4">
                     <x-adminlte-button class="btn w-100" type="submit" label="Saqlaw" theme="primary"
                                        icon="fas fa-lg fa-save"/>

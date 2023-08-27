@@ -1,13 +1,13 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\TermController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->group(function (){
-    Route::get('/', function (){
-        return view('admin.dashboard');
-    })->name('admin');
-
+    Route::get('/', [AdminController::class, 'home'])->name('admin');
+    Route::get('login', [AdminController::class, 'login'])->name('login');
+    Route::post('login', [AdminController::class, 'login_check'])->name('login.check');
     Route::resource('term', TermController::class);
 });
 
