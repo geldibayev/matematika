@@ -51,7 +51,9 @@ class TermController extends Controller
      */
     public function edit(Term $term)
     {
-        //
+        $data['term'] = $term;
+        $data['categories'] = TermCategory::all();
+        return view('admin.term.edit', $data);
     }
 
     /**

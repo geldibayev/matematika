@@ -1,6 +1,7 @@
 @extends('adminlte::page')
 @section('title', 'Termin jaratıw')
 @section('plugins.Select2', true)
+@section('plugins.BsCustomFileInput', true)
 @section('content')
     <div class="py-2">
         <x-adminlte-card title="Termin jaratıw" maximizable theme="primary" icon="fas fa-fw fa-square-root-alt">
@@ -32,7 +33,7 @@
                     <div class="col-md-12">
                         <x-adminlte-input-file name="img" igroup-size="md" placeholder="Súwret saylań ...">
                             <x-slot name="prependSlot">
-                                <div class="input-group-text bg-lightblue">
+                                <div class="input-group-text bg-primary">
                                     <i class="fas fa-upload"></i>
                                 </div>
                             </x-slot>
