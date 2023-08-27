@@ -42,7 +42,8 @@ class TermController extends Controller
      */
     public function show(Term $term)
     {
-        //
+        $data['term'] = $term;
+        return view('admin.term.show', $data);
     }
 
     /**
@@ -66,6 +67,7 @@ class TermController extends Controller
      */
     public function destroy(Term $term)
     {
-        //
+        $term->delete();
+        return redirect(route('term.index'));
     }
 }
