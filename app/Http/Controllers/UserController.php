@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreUserRequest;
+use App\Http\Requests\UpdateUserRequest;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
@@ -51,15 +52,23 @@ class UserController extends Controller
      */
     public function edit(User $user)
     {
-        //
+        $data['user'] = $user;
+        $data['roles'] = Role::where('id', '<>', 1)->get();
+        $data['user_role_id'] = $user->roles->pluck('id')[0];
+        return view('admin.user.edit', $data);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, User $user)
+    public function update(UpdateUserRequest $request, User $user)
     {
-        //
+        $data = $request->except('_token', 'role_id', '_method');
+        if ($data['password'] === null)
+            unset($data['password']);
+        $user->update($data);
+        $user->syncRoles(Role::find($request->role_id)->name);
+        return redirect(route('user.index'));
     }
 
     /**

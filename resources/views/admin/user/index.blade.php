@@ -43,9 +43,6 @@
                         <a href="{{ route('user.edit', $row->id) }}"
                            class="btn btn-xs btn-warning text-white mx-1 p-1" title="O‘zgartirish"><i
                                 class="fa fa-lg pt-1 fa-pen"></i></a>
-                        <a href="{{ route('user.show', $row->id) }}"
-                           class="btn btn-xs btn-info text-white mx-1 p-1" title="O‘zgartirish"><i
-                                class="fa fa-lg pt-1 fa-eye"></i></a>
                         <form action="{{ route('user.destroy', $row->id) }}" method="post"
                               onclick="return confirm('Ma‘lumotni o‘chirishni xohlaysizmi?')">
                             @csrf
