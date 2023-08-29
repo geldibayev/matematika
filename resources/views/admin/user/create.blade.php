@@ -1,80 +1,47 @@
 @extends('adminlte::page')
-@section('title', 'Termin jaratıw')
-@section('plugins.Select2', true)
-@section('plugins.BsCustomFileInput', true)
-@section('css')
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-GvrOXuhMATgEsSwCs4smul74iXGOixntILdUW9XmUC6+HX0sLNAK3q71HotJqlAn" crossorigin="anonymous">
-@stop
+@section('title', 'Paydalanıwshı jaratıw')
 @section('content')
     <div class="py-2">
-        <x-adminlte-card title="Termin jaratıw" maximizable theme="primary" icon="fas fa-fw fa-square-root-alt">
-            <form action="{{ route('term.store') }}" method="post">
+        <x-adminlte-card title="Paydalanıwshı jaratıw" maximizable theme="primary" icon="fas fa-fw fa-square-root-alt">
+            <form action="{{ route('user.store') }}" method="post">
                 @csrf
                 <div class="row">
-                    <x-adminlte-input name="term_qq" label="Termin qaraqalpaq tilinde:" placeholder="Mısalı: AKSIOMA"
-                                      value="{{ old('term_qq') }}"
-                                      fgroup-class="col-md-6"
-                                      class="{{ $errors->has('term_qq') ? 'is-invalid' : '' }}"/>
-                    <x-adminlte-input name="term_ru" label="Termin rus tilinde:" placeholder="Mısalı: AKSIOMA"
-                                      value="{{ old('term_ru') }}"
-                                      fgroup-class="col-md-6"
-                                      class="{{ $errors->has('term_ru') ? 'is-invalid' : '' }}"/>
-                    <x-adminlte-input name="term_en" label="Termin anglichan tilinde:" placeholder="Mısalı: AKSIOMA"
-                                      value="{{ old('term_en') }}"
-                                      fgroup-class="col-md-6"
-                                      class="{{ $errors->has('term_en') ? 'is-invalid' : '' }}"/>
-                    <x-adminlte-select2 name="category_id" label="Kategoriyanı saylań:"
-                                        fgroup-class="col-md-3" data-placeholder="Saylań ...">
-                        <option/>
-                        @foreach($categories as $category)
-                            <option value="{{ $category->id }}">{{ $category->category_name }}</option>
+                    <x-adminlte-input name="name" label="Paydalanıwshı atı:" placeholder="Mısalı: Ruslan"
+                                      value="{{ old('name') }}"
+                                      fgroup-class="col-md-4 offset-md-2"
+                                      class="{{ $errors->has('name') ? 'is-invalid' : '' }}"/>
+                    <x-adminlte-input name="email" label="email adres:" placeholder="Mısalı: test@gmail.com"
+                                      value="{{ old('email') }}"
+                                      fgroup-class="col-md-4"
+                                      class="{{ $errors->has('email') ? 'is-invalid' : '' }}"/>
+                </div>
+                <div class="row">
+                    <x-adminlte-input name="password" type="password" label="Parol:" placeholder="Parol"
+                                      value="{{ old('password') }}"
+                                      fgroup-class="col-md-4 offset-md-2"
+                                      class="{{ $errors->has('password') ? 'is-invalid' : '' }}"/>
+                    <x-adminlte-input name="password_confirmation" type="password" label="Paroldi qayta kiritiń:" placeholder="Parol"
+                                      value="{{ old('password_confirmation') }}"
+                                      fgroup-class="col-md-4"
+                                      class="{{ $errors->has('password_confirmation') ? 'is-invalid' : '' }}"/>
+                </div>
+                <div class="row">
+                    <x-adminlte-select name="role_id" label="Roldi saylań:"
+                                        fgroup-class="col-md-4 offset-md-2">
+                        <option disabled selected>Saylań ...</option>
+                        @foreach($roles as $role)
+                            <option value="{{ $role->id }}">{{ $role->name }}</option>
                         @endforeach
-                    </x-adminlte-select2>
-                    <x-adminlte-input-file name="img" igroup-size="md" label="Súwret" fgroup-class="col-md-3"
-                                           placeholder="Súwret saylań ...">
-                        <x-slot name="prependSlot">
-                            <div class="input-group-text bg-primary">
-                                <i class="fas fa-upload"></i>
-                            </div>
-                        </x-slot>
-                    </x-adminlte-input-file>
+                    </x-adminlte-select>
                 </div>
                 <div class="row">
-                    <x-adminlte-textarea name="katex" rows=10 label="Tiykarǵı tekstti kiritiń:" fgroup-class="col-md-12"
-                                         placeholder="Tiykarǵı tekstti kiritiń">{{ old('katex') }}</x-adminlte-textarea>
-                </div>
-                <div class="row">
-                    <div class="col-md-12">
-                        <p id="formula"></p>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-4 offset-4">
+                    <div class="col-md-4 offset-md-4">
                         <x-adminlte-button class="btn w-100" type="submit" label="Saqlaw" theme="primary"
                                            icon="fas fa-lg fa-save"/>
                     </div>
                 </div>
+
             </form>
         </x-adminlte-card>
     </div>
-    <script>
-        document.getElementById('katex').addEventListener('input', function() {
-            let formula = document.getElementById('formula');
-            let opt = {
-                delimiters: [
-                    {left: '$$', right: '$$', display: true},
-                    {left: '$', right: '$', display: false},
-                    {left: '\\(', right: '\\)', display: false},
-                    {left: '\\[', right: '\\]', display: true}
-                ],
-                throwOnError : false
-            };
-            formula.innerText = this.value;
-            renderMathInElement(document.getElementById('formula'), opt);
-        });
-    </script>
 @endsection
-@section('js')
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" integrity="sha384-cpW21h6RZv/phavutF+AuVYrr+dA8xD9zs6FwLpaCct6O9ctzYFfFr4dgmgccOTx" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
-@stop

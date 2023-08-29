@@ -1,6 +1,6 @@
 @extends('adminlte::page')
 
-@section('title', 'Terminler dizimi')
+@section('title', 'Paydalanıwshılar dizimi')
 @section('plugins.Datatables', true)
 @section('content_header')
     <div class="d-flex justify-content-between">
@@ -31,7 +31,7 @@
             <tr>
                 <td>{{ $row->id }}</td>
                 <td>{{ $row->name }}</td>
-                <td>{{ $row->roles->name[0] }}</td>
+                <td>{{ $row->roles->pluck('name') }}</td>
                 <td>{{ $row->created_at->format('d.m.Y, H:i:s') }}</td>
                 <td>{{ $row->updated_at->format('d.m.Y, H:i:s') }}</td>
                 <td>

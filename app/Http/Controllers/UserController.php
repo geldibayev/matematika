@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreUserRequest;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Spatie\Permission\Models\Role;
 use function Termwind\renderUsing;
 
 class UserController extends Controller
@@ -22,15 +24,18 @@ class UserController extends Controller
      */
     public function create()
     {
-        return view('admin.user.create');
+        $data['roles'] = Role::where('id', '<>', 1)->get();
+        return view('admin.user.create', $data);
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreUserRequest $request)
     {
-        //
+        $user = User::create($request->except('_token', 'role_id'));
+        $user->assignRole(Role::find($request->role_id)->name);
+        return redirect(route('user.index'));
     }
 
     /**

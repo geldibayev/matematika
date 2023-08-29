@@ -39,11 +39,11 @@ class StoreTermRequest extends FormRequest
     {
         return [
             'term_qq.required' => 'Maǵlıwmat kiritiliwi shárt',
-            'term_qq.max' => 'Simvollarning maksimal sanı 255',
+            'term_qq.max' => 'Simvollardıń maksimal sanı 255',
             'term_ru.required' => 'Maǵlıwmat kiritiliwi shárt',
-            'term_ru.max' => 'Simvollarning maksimal sanı 255',
+            'term_ru.max' => 'Simvollardıń maksimal sanı 255',
             'term_en.required' => 'Maǵlıwmat kiritiliwi shárt',
-            'term_en.max' => 'Simvollarning maksimal sanı 255',
+            'term_en.max' => 'Simvollardıń maksimal sanı 255',
             'category_id.required' => 'Maǵlıwmat kiritiliwi shárt',
             'katex.required' => 'Maǵlıwmat kiritiliwi shárt',
         ];
