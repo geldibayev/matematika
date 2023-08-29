@@ -310,7 +310,7 @@ return [
         ['header' => 'PROFIL SAZLAMALARÍ'],
         [
             'text' => 'Paydalanıwshılar',
-            'url'  => '#',
+            'url'  => 'admin/user',
             'icon' => 'fas fa-fw fa-users',
         ],
         [

@@ -15,7 +15,7 @@
             'ID',
             'Termin atı',
             'Kategoriyası',
-            'Jaratılǵan sáne sana',
+            'Jaratılǵan sáne',
             'Aqırǵı jańalanǵan sáne',
             ['label' => 'Ámeller', 'no-export' => true, 'width' => 6],
         ];
