@@ -14,6 +14,7 @@
         $heads = [
             'ID',
             'Paydalanıwshı atı',
+            'email adres',
             'Roli',
             'Jaratılǵan sáne',
             'Aqırǵı jańalanǵan sáne',
@@ -22,7 +23,7 @@
 
         $config = [
             'order' => [[0, 'asc']],
-            'columns' => [null, null, null, null, null, ['orderable' => false]],
+            'columns' => [null, null, null, null, null, null, ['orderable' => false]],
             'language' => config('datatable'),
         ];
     @endphp
@@ -31,18 +32,21 @@
             <tr>
                 <td>{{ $row->id }}</td>
                 <td>{{ $row->name }}</td>
-                <td>{{ $row->roles->pluck('name') }}</td>
+                <td>{{ $row->email }}</td>
+                @foreach ($row->roles->pluck('name') as $role)
+                    <td>{{ $role }}</td>
+                @endforeach
                 <td>{{ $row->created_at->format('d.m.Y, H:i:s') }}</td>
                 <td>{{ $row->updated_at->format('d.m.Y, H:i:s') }}</td>
                 <td>
                     <div class="d-flex">
-                        <a href="{{ route('term.edit', $row->id) }}"
+                        <a href="{{ route('user.edit', $row->id) }}"
                            class="btn btn-xs btn-warning text-white mx-1 p-1" title="O‘zgartirish"><i
                                 class="fa fa-lg pt-1 fa-pen"></i></a>
-                        <a href="{{ route('term.show', $row->id) }}"
+                        <a href="{{ route('user.show', $row->id) }}"
                            class="btn btn-xs btn-info text-white mx-1 p-1" title="O‘zgartirish"><i
                                 class="fa fa-lg pt-1 fa-eye"></i></a>
-                        <form action="{{ route('term.destroy', $row->id) }}" method="post"
+                        <form action="{{ route('user.destroy', $row->id) }}" method="post"
                               onclick="return confirm('Ma‘lumotni o‘chirishni xohlaysizmi?')">
                             @csrf
                             @method('delete')
