@@ -16,6 +16,7 @@
             'Paydalanıwshı atı',
             'email adres',
             'Roli',
+            'Kiritken terminleri sani',
             'Jaratılǵan sáne',
             'Aqırǵı jańalanǵan sáne',
             ['label' => 'Ámeller', 'no-export' => true, 'width' => 6],
@@ -23,7 +24,7 @@
 
         $config = [
             'order' => [[0, 'asc']],
-            'columns' => [null, null, null, null, null, null, ['orderable' => false]],
+            'columns' => [null, null, null, null, null, null, null, ['orderable' => false]],
             'language' => config('datatable'),
         ];
     @endphp
@@ -36,6 +37,7 @@
                 @foreach ($row->roles->pluck('name') as $role)
                     <td>{{ $role }}</td>
                 @endforeach
+                <td>{{ $row->terms->count() }}</td>
                 <td>{{ $row->created_at->format('d.m.Y, H:i:s') }}</td>
                 <td>{{ $row->updated_at->format('d.m.Y, H:i:s') }}</td>
                 <td>

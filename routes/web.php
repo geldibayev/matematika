@@ -11,10 +11,10 @@ Route::group(['prefix' => 'admin'],function (){
         Route::post('login', [AdminController::class, 'login_check'])->name('login.check');
     });
     Route::post('logout', [AdminController::class, 'logout'])->name('logout');
-    Route::middleware('auth')->group(function (){
-        Route::get('/', [AdminController::class, 'home'])->name('admin')->middleware('can:crud terms');
+    Route::middleware(['auth', 'can:crud terms'])->group(function (){
+        Route::get('/', [AdminController::class, 'home'])->name('admin');
         Route::resource('user', UserController::class)->middleware('can:crud users');
-        Route::resource('term', TermController::class)->middleware('can:crud terms');
+        Route::resource('term', TermController::class);
         Route::get('password-change', [UserController::class, 'password_change'])->name('password.change');
         Route::get('profile', [UserController::class, 'profile'])->name('profile');
         Route::post('password-change', [UserController::class, 'password_save'])->name('password.save');
