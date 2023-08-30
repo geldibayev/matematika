@@ -6,6 +6,7 @@ use App\Http\Requests\StoreUserRequest;
 use App\Http\Requests\UpdateUserRequest;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Spatie\Permission\Models\Role;
 use function Termwind\renderUsing;
 
@@ -78,5 +79,30 @@ class UserController extends Controller
     {
         $user->delete();
         return redirect(route('user.index'));
+    }
+
+    public function password_change() {
+        return view('admin.user.change');
+    }
+
+    public function password_save(Request $request) {
+        $request->validate([
+            'password' => 'required|min:8|max:150|confirmed',
+        ], [
+            'password.required' => 'Parol kiritiliwi shárt',
+            'password.min' => 'Simvollardıń minimal sanı 8',
+            'password.max' => 'Simvollardıń maksimal sanı 150',
+            'password.confirmed' => 'Paroller mas kelmedi',
+        ]);
+
+        $user = User::find(Auth::user()->getAuthIdentifier());
+        $user->update($request->only('password'));
+
+        return redirect(route('admin'));
+    }
+
+    public function profile() {
+        $data['user'] = User::find(Auth::user()->getAuthIdentifier());
+        return view('admin.user.info', $data);
     }
 }

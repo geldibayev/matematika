@@ -253,7 +253,7 @@ return [
     */
 
     'use_route_url' => false,
-    'dashboard_url' => 'home',
+    'dashboard_url' => 'admin',
     'logout_url' => 'admin/logout',
     'login_url' => 'admin/login',
     'register_url' => false,
@@ -317,12 +317,12 @@ return [
         ],
         [
             'text' => 'Profil',
-            'url'  => '#',
+            'url'  => 'admin/profile',
             'icon' => 'fas fa-fw fa-user',
         ],
         [
             'text' => 'Paroldi ózgertiw',
-            'url'  => '#',
+            'url'  => 'admin/password-change',
             'icon' => 'fas fa-fw fa-lock',
         ],
     ],

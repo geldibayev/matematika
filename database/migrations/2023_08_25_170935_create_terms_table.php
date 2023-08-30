@@ -19,7 +19,7 @@ return new class extends Migration
             $table->mediumText('katex');
             $table->string('img')->nullable();
             $table->foreignId('category_id')->constrained('term_categories');
-            $table->foreignId('user_id')->nullable()->constrained();
+            $table->foreignId('user_id')->constrained();
             $table->timestamps();
         });
     }

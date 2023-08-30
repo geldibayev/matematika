@@ -15,6 +15,9 @@ Route::group(['prefix' => 'admin'],function (){
         Route::get('/', [AdminController::class, 'home'])->name('admin')->middleware('can:crud terms');
         Route::resource('user', UserController::class)->middleware('can:crud users');
         Route::resource('term', TermController::class)->middleware('can:crud terms');
+        Route::get('password-change', [UserController::class, 'password_change'])->name('password.change');
+        Route::get('profile', [UserController::class, 'profile'])->name('profile');
+        Route::post('password-change', [UserController::class, 'password_save'])->name('password.save');
     });
 });
 

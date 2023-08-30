@@ -6,6 +6,8 @@ use App\Models\Term;
 use App\Http\Requests\StoreTermRequest;
 use App\Http\Requests\UpdateTermRequest;
 use App\Models\TermCategory;
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 use SebastianBergmann\Template\Template;
 
 class TermController extends Controller
@@ -33,7 +35,9 @@ class TermController extends Controller
      */
     public function store(StoreTermRequest $request)
     {
-        Term::create($request->except('_token'));
+        $data = $request->except('_token');
+        $data['user_id'] = Auth::user()->getAuthIdentifier();
+        Term::create($data);
         return redirect(route('term.index'));
     }
 
