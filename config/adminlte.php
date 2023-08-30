@@ -306,12 +306,14 @@ return [
             'text' => 'Terminler dizimi',
             'url'  => 'admin/term',
             'icon' => 'fas fa-square-root-alt',
+            'can' => 'crud terms'
         ],
         ['header' => 'PROFIL SAZLAMALARÍ'],
         [
             'text' => 'Paydalanıwshılar',
             'url'  => 'admin/user',
             'icon' => 'fas fa-fw fa-users',
+            'can' => 'crud users'
         ],
         [
             'text' => 'Profil',
