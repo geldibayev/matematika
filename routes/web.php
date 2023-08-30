@@ -12,6 +12,7 @@ Route::group(['prefix' => 'admin'],function (){
         Route::get('login', [AdminController::class, 'login'])->name('login');
         Route::post('login', [AdminController::class, 'login_check'])->name('login.check');
     });
+    Route::post('logout', [AdminController::class, 'logout'])->name('logout');
     Route::middleware('auth')->group(function (){
         Route::get('/', [AdminController::class, 'home'])->name('admin');
         Route::resource('user', UserController::class);
