@@ -22,8 +22,13 @@ class AdminController extends Controller
         ]);
 
         if (Auth::attempt($credentials)) {
-            $request->session()->regenerate();
-            return redirect(route('admin'));
+            if (Auth::user()->hasRole(['admin', 'super_admin'])) {
+                $request->session()->regenerate();
+                return redirect(route('admin'));
+            } else {
+                Auth::logout();
+                return redirect(route('login'));
+            }
         }
 
         return back()->withErrors([
