@@ -23,7 +23,7 @@ class StoreUserRequest extends FormRequest
     {
         return [
             'name' => 'required|max:150|unique:users,name',
-            'email' => 'required|max:150|unique:users,email',
+            'email' => 'required|email|max:150|unique:users,email',
             'password' => 'required|min:8|max:150|confirmed',
             'role_id' => 'required|exists:roles,id',
         ];

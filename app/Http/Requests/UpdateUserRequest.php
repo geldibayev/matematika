@@ -23,7 +23,7 @@ class UpdateUserRequest extends FormRequest
     {
         $rules = [
             'name' => 'required|max:150|unique:users,name,' . $this->route('user')->id,
-            'email' => 'required|max:150|unique:users,email,' . $this->route('user')->id,
+            'email' => 'required|email|max:150|unique:users,email,' . $this->route('user')->id,
             'role_id' => 'required|exists:roles,id',
         ];
 
