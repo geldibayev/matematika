@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('term_ru')->unique();
             $table->string('term_en')->unique();
             $table->mediumText('katex');
+            $table->unsignedInteger('views')->default(0);
             $table->string('img')->nullable();
             $table->foreignId('category_id')->constrained('term_categories');
             $table->foreignId('user_id')->constrained();
