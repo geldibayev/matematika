@@ -35,7 +35,7 @@ class TermController extends Controller
      */
     public function store(StoreTermRequest $request)
     {
-        $data = $request->except('_token');
+        $data = $request->validated();
         $data['user_id'] = Auth::user()->getAuthIdentifier();
         Term::create($data);
         return redirect(route('term.index'));
@@ -65,7 +65,7 @@ class TermController extends Controller
      */
     public function update(UpdateTermRequest $request, Term $term)
     {
-        $term->update($request->except('_tekon'));
+        $term->update($request->validated());
         return redirect(route('term.index'));
     }
 
