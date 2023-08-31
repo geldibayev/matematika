@@ -15,6 +15,7 @@
             'ID',
             'Termin atı',
             'Kategoriyası',
+            'Kim tárepinen kiritilgen',
             'Jaratılǵan sáne',
             'Aqırǵı jańalanǵan sáne',
             ['label' => 'Ámeller', 'no-export' => true, 'width' => 6],
@@ -22,7 +23,7 @@
 
         $config = [
             'order' => [[0, 'asc']],
-            'columns' => [null, null, null, null, null, ['orderable' => false]],
+            'columns' => [null, null, null, null, null, null, ['orderable' => false]],
             'language' => config('datatable'),
         ];
     @endphp
@@ -32,6 +33,7 @@
                 <td>{{ $row->id }}</td>
                 <td>{{ $row->term_qq }}</td>
                 <td>{{ $row->category->category_name }}</td>
+                <td>{{ $row->user->name }}</td>
                 <td>{{ $row->created_at->format('d.m.Y, H:i:s') }}</td>
                 <td>{{ $row->updated_at->format('d.m.Y, H:i:s') }}</td>
                 <td>

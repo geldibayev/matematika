@@ -2,13 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Term;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Spatie\Permission\Models\Role;
 
 class AdminController extends Controller
 {
     public function home() {
-        return view('admin.dashboard');
+        $data['terms'] = Term::all();
+        $adminRole = Role::where('name', 'admin')->first();
+        $data['users'] = User::role([$adminRole->id])->get();
+        return view('admin.dashboard', $data);
     }
 
     public function login() {
