@@ -15,7 +15,7 @@ class AuthController extends Controller
     {
         $user = User::create($request->validated());
         $token = $user->createToken($user->name)->plainTextToken;
-        return response()->json(['token' => $token], 200);
+        return response()->json(['token' => $token]);
     }
 
     public function login(ApiUserLoginRequest $request) : JsonResponse
@@ -31,6 +31,7 @@ class AuthController extends Controller
     }
 
     public function logout() {
-        return 'logout';
+        Auth::user()->tokens()->delete();
+        return response()->json(['message' => 'Siz sistemadan shıqtıńız ']);
     }
 }
