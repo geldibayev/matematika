@@ -2,11 +2,11 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\TermController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth:sanctum')->group(function (){
     Route::apiResource('term', TermController::class)->only(['index', 'show']);
+    Route::get('term/{search}', [TermController::class, 'search']);
     Route::post('/logout', [AuthController::class, 'logout']);
 });
 

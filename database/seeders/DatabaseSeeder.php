@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Term;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Role;
@@ -27,5 +28,6 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $super_admin->assignRole('super_admin');
+        Term::factory()->count(100)->create();
     }
 }

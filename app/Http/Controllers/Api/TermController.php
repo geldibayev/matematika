@@ -23,4 +23,9 @@ class TermController extends Controller
     {
         return $term;
     }
+
+    public function search(Request $request)
+    {
+        return $request;
+    }
 }
