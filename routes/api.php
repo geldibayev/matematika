@@ -11,10 +11,12 @@ Route::middleware('auth:sanctum')->group(function (){
     Route::post('logout', [AuthController::class, 'logout']);
 });
 
+// terms show, search and categories
 Route::apiResource('term', TermController::class)->only(['index', 'show']);
 Route::get('search', [TermController::class, 'search']);
 Route::get('categories', [TermController::class, 'categories']);
 Route::get('category/{category_id}', [TermController::class, 'category']);
 
+// login and register
 Route::post('register', [AuthController::class, 'register']);
 Route::post('login', [AuthController::class, 'login']);
