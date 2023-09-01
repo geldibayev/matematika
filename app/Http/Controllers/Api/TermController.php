@@ -13,7 +13,7 @@ class TermController extends Controller
      */
     public function index()
     {
-        return Term::all();
+        return Term::orderBy('views', 'desc')->get();
     }
 
     /**
@@ -26,6 +26,10 @@ class TermController extends Controller
 
     public function search(Request $request)
     {
-        return $request;
+        $search = $request->input('search');
+        return Term::where('term_qq', 'like', '%' . $search . '%')
+            ->orWhere('term_ru', 'like', '%' . $search . '%')
+            ->orWhere('term_en', 'like', '%' . $search . '%')
+            ->get();
     }
 }
