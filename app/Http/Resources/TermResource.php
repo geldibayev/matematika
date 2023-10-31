@@ -14,6 +14,18 @@ class TermResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'id' => $this->id,
+            'term_qq' => $this->term_qq,
+            'term_ru' => $this->term_ru,
+            'term_en' => $this->term_en,
+            'views' => $this->views,
+            'category' => [
+                'category_id' => $this->category->id,
+                'category_name' => $this->category->category_name,
+            ],
+            'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at,
+        ];
     }
 }

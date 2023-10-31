@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\TermResource;
 use App\Models\Term;
 use App\Models\TermCategory;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\Paginator;
 
 class TermController extends Controller
 {
@@ -14,7 +16,7 @@ class TermController extends Controller
      */
     public function index()
     {
-        return Term::orderBy('views', 'desc')->get();
+        return TermResource::collection(new Paginator(Term::orderBy('views', 'desc')->get(), 10));
     }
 
     /**
@@ -29,15 +31,19 @@ class TermController extends Controller
     public function search(Request $request)
     {
         $search = $request->input('search');
-        return Term::where('term_qq', 'like', '%' . $search . '%')
-            ->orWhere('term_ru', 'like', '%' . $search . '%')
-            ->orWhere('term_en', 'like', '%' . $search . '%')
-            ->get();
+        return TermResource::collection(
+            new Paginator(
+                Term::where('term_qq', 'like', '%' . $search . '%')
+                    ->orWhere('term_ru', 'like', '%' . $search . '%')
+                    ->orWhere('term_en', 'like', '%' . $search . '%')
+                    ->get(),
+                10
+            ));
     }
 
     public function category(Request $request, $category_id)
     {
-        return Term::where('category_id', $category_id)->get();
+        return TermResource::collection(new Paginator(Term::where('category_id', $category_id)->get(), 10));
     }
 
     public function categories()

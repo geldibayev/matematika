@@ -7,6 +7,7 @@ use App\Http\Resources\FavoriteResource;
 use App\Models\Favorite;
 use App\Models\Term;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Auth;
 
 class FavoriteController extends Controller
@@ -25,6 +26,6 @@ class FavoriteController extends Controller
     public function user_favorites()
     {
         $user = Auth::user();
-        return FavoriteResource::collection($user->favorites);
+        return FavoriteResource::collection(new Paginator($user->favorites, 5));
     }
 }
