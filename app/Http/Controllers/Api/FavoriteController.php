@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\FavoriteResource;
 use App\Models\Favorite;
 use App\Models\Term;
 use Illuminate\Http\Request;
@@ -24,6 +25,6 @@ class FavoriteController extends Controller
     public function user_favorites()
     {
         $user = Auth::user();
-        return $user->favorites;
+        return FavoriteResource::collection($user->favorites);
     }
 }
