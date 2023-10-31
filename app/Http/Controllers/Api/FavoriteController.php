@@ -17,10 +17,10 @@ class FavoriteController extends Controller
         $user = Auth::user();
 
         if ($user->favorites()->toggle($term->id)) {
-            return response()->json(['message' => 'Favorite status toggled successfully']);
+            return response()->json(['message' => 'Ózgeris tabıslı ámelge asırıldı']);
         }
 
-        return response()->json(['message' => 'Failed to toggle favorite'], 400);
+        return response()->json(['message' => 'Qátelik júz berdi'], 400);
     }
 
     public function user_favorites()
