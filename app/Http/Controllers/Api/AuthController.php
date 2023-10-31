@@ -23,10 +23,13 @@ class AuthController extends Controller
         if(Auth::attempt($request->validated())) {
             $user = User::where('email', $request->email)->first();
             $user->tokens()->delete();
-            $token = $user->createToken('authToken')->plainTextToken;
-            return response()->json(['token' => $token], 200);
-        }
 
+            if ($user->hasRole('user')) {
+                $token = $user->createToken('authToken')->plainTextToken;
+                return response()->json(['token' => $token], 200);
+            }
+
+        }
         return response()->json(['error' => 'Login yamasa parol qáte'], 401);
     }
 
