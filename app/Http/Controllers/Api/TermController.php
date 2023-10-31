@@ -7,6 +7,7 @@ use App\Http\Resources\TermResource;
 use App\Models\Term;
 use App\Models\TermCategory;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\ResourceCollection;
 use Illuminate\Pagination\Paginator;
 
 class TermController extends Controller
@@ -14,7 +15,7 @@ class TermController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index() : ResourceCollection
     {
         return TermResource::collection(new Paginator(Term::orderBy('views', 'desc')->get(), 10));
     }
@@ -25,10 +26,12 @@ class TermController extends Controller
     public function show(Term $term)
     {
         $term->increment('views');
+        $term->load('category');
+        unset($term->category_id);
         return $term;
     }
 
-    public function search(Request $request)
+    public function search(Request $request) : ResourceCollection
     {
         $search = $request->input('search');
         return TermResource::collection(
@@ -43,11 +46,12 @@ class TermController extends Controller
 
     public function category(Request $request, $category_id)
     {
-        return TermResource::collection(new Paginator(Term::where('category_id', $category_id)->get(), 10));
+        $terms = Term::where('category_id', $category_id)->get();
+        return TermResource::collection(new Paginator($terms, 10));
     }
 
     public function categories()
     {
-        return TermCategory::all();
+        return TermCategory::select('id', 'category_name')->get();
     }
 }

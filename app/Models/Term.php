@@ -14,7 +14,7 @@ class Term extends Model
     ];
 
     public function category() {
-        return $this->belongsTo(TermCategory::class);
+        return $this->belongsTo(TermCategory::class)->select('id', 'category_name');
     }
 
     public function user() {
