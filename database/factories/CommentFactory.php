@@ -17,7 +17,9 @@ class CommentFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'content' => fake()->text(),
+            'term_id' => fake()->numberBetween(1, 50),
+            'user_id' => fake()->numberBetween(2, 20)
         ];
     }
 }
