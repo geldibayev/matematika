@@ -14,6 +14,7 @@ class AuthController extends Controller
     public function register(ApiUserRegisterRequest $request): JsonResponse
     {
         $user = User::create($request->validated());
+        $user->assignRole('user');
         $token = $user->createToken($user->name)->plainTextToken;
         return response()->json(['token' => $token]);
     }

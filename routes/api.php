@@ -9,8 +9,7 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->group(function (){
     Route::get('toggle-favorite/{term}', [FavoriteController::class, 'toggle']);
     Route::get('user-favorites', [FavoriteController::class, 'user_favorites']);
-    Route::get('comments/{term_id}', [CommentController::class, 'index']);
-    Route::post('comment/{term_id}', [CommentController::class, 'store']);
+    Route::post('comment', [CommentController::class, 'store']);
     Route::post('logout', [AuthController::class, 'logout']);
 });
 
