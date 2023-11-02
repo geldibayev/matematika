@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\TermResource;
+use App\Http\Resources\TermShowResource;
 use App\Models\Term;
 use App\Models\TermCategory;
 use Illuminate\Http\Request;
@@ -27,9 +28,8 @@ class TermController extends Controller
     public function show(Term $term)
     {
         $term->increment('views');
-        $term->load('category');
-        unset($term->category_id);
-        return $term;
+
+        return new TermShowResource($term);
     }
 
     public function search(Request $request) : ResourceCollection
