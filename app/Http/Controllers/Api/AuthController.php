@@ -25,7 +25,7 @@ class AuthController extends Controller
             $user = User::where('email', $request->email)->first();
             $user->tokens()->delete();
 
-            if ($user->hasRole('user')) {
+            if ($user->hasRole('user') || $user->hasRole('commentator')) {
                 $token = $user->createToken('authToken')->plainTextToken;
                 return response()->json(['token' => $token], 200);
             }
