@@ -17,6 +17,7 @@ class RolesSeeder extends Seeder
             ['name' => 'super_admin', 'guard_name' => 'web'],
             ['name' => 'admin', 'guard_name' => 'web'],
             ['name' => 'user', 'guard_name' => 'web'],
+            ['name' => 'commentator', 'guard_name' => 'web'],
         ]);
     }
 }

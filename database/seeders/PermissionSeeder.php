@@ -18,16 +18,19 @@ class PermissionSeeder extends Seeder
         DB::table('permissions')->insert([
             ['name' => 'crud terms', 'guard_name' => 'web'],
             ['name' => 'crud users', 'guard_name' => 'web'],
+            ['name' => 'write comments', 'guard_name' => 'web'],
         ]);
 
         $super_admin = Role::findById(1);
         $admin = Role::findById(2);
+        $commentator = Role::findById(4);
 
         $crud_terms = Permission::findById(1);
         $crud_users = Permission::findById(2);
+        $write_comments = Permission::findById(3);
 
-        $super_admin->givePermissionTo($crud_users, $crud_terms);
-        $admin->givePermissionTo($crud_terms);
-
+        $super_admin->givePermissionTo($crud_users, $crud_terms, $write_comments);
+        $admin->givePermissionTo($crud_terms, $write_comments);
+        $commentator->givePermissionTo($write_comments);
     }
 }

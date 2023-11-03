@@ -29,7 +29,14 @@ class DatabaseSeeder extends Seeder
             'password' => 'Super#123'
         ]);
 
+        $commentator = User::create([
+            'name' => 'Commentator',
+            'email' => 'comment@gmail.com',
+            'password' => 'Super#123'
+        ]);
+
         $super_admin->assignRole('super_admin');
+        $commentator->assignRole('commentator');
         Term::factory()->count(100)->create();
         User::factory()->count(20)->create();
         Comment::factory()->count(200)->create();
