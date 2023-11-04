@@ -11,6 +11,7 @@ Route::middleware('auth:sanctum')->group(function (){
     Route::get('user-favorites', [FavoriteController::class, 'user_favorites']);
     Route::post('comment', [CommentController::class, 'store']);
     Route::post('comment/{comment}/update', [CommentController::class, 'update']);
+    Route::post('comment/{comment}/delete', [CommentController::class, 'destroy']);
     Route::post('logout', [AuthController::class, 'logout']);
 });
 

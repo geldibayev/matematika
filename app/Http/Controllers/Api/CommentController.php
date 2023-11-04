@@ -7,7 +7,6 @@ use App\Http\Requests\StoreCommentRequest;
 use App\Http\Requests\UpdateCommentRequest;
 use App\Http\Resources\CommentResource;
 use App\Models\Comment;
-use App\Models\Term;
 
 class CommentController extends Controller
 {
@@ -28,7 +27,7 @@ class CommentController extends Controller
     public function update(UpdateCommentRequest $request, Comment $comment)
     {
         $comment->update($request->validated());
-        return response()->json(['message' => 'Komment jańalandi', 'comment' => $comment], 201);
+        return response()->json(['message' => 'Komment jańalandi', 'comment' => new CommentResource($comment)], 201);
     }
 
     /**
@@ -36,6 +35,7 @@ class CommentController extends Controller
      */
     public function destroy(Comment $comment)
     {
-        //
+        $comment->delete();
+        return response()->json(['message' => 'Komment óshirildi']);
     }
 }
