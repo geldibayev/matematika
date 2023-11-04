@@ -10,6 +10,10 @@ class Comment extends Model
 {
     use HasFactory;
 
+    protected $casts = [
+        'term_id' => 'integer',
+    ];
+
     protected $fillable = ['term_id', 'content', 'user_id'];
 
     public function post() : BelongsTo

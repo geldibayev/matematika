@@ -5,28 +5,21 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreCommentRequest;
 use App\Http\Requests\UpdateCommentRequest;
+use App\Http\Resources\CommentResource;
 use App\Models\Comment;
 use App\Models\Term;
 
 class CommentController extends Controller
 {
     /**
-     * Display a listing of the resource.
-     */
-    public function index($term_id)
-    {
-        return Comment::all()->where('term_id', $term_id);
-    }
-
-    /**
      * Store a newly created resource in storage.
      */
     public function store(StoreCommentRequest $request)
     {
-        $comment = $request->validated();
-        $comment['user_id'] = auth()->user()->id;
-        Comment::create($comment);
-        return response()->json(['message' => 'Komment jaratildi', 'comment' => $comment], 201);
+        $data = $request->validated();
+        $data['user_id'] = auth()->user()->id;
+        $comment = Comment::create($data);
+        return response()->json(['message' => 'Komment jaratildi', 'comment' => new CommentResource($comment)], 201);
     }
 
     /**
