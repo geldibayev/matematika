@@ -23,16 +23,10 @@ class CommentController extends Controller
      */
     public function store(StoreCommentRequest $request)
     {
-        Comment::create($request->validated());
-        return auth()->user()->id;
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Comment $comment)
-    {
-        //
+        $comment = $request->validated();
+        $comment['user_id'] = auth()->user()->id;
+        Comment::create($comment);
+        return response()->json(['message' => 'Komment jaratildi', 'comment' => $comment], 201);
     }
 
     /**
@@ -40,7 +34,8 @@ class CommentController extends Controller
      */
     public function update(UpdateCommentRequest $request, Comment $comment)
     {
-        //
+        $comment->update($request->validated());
+        return response()->json(['message' => 'Komment jańalandi', 'comment' => $comment], 201);
     }
 
     /**

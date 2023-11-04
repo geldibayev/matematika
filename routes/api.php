@@ -10,6 +10,7 @@ Route::middleware('auth:sanctum')->group(function (){
     Route::get('toggle-favorite/{term}', [FavoriteController::class, 'toggle']);
     Route::get('user-favorites', [FavoriteController::class, 'user_favorites']);
     Route::post('comment', [CommentController::class, 'store']);
+    Route::post('comment/{comment}/update', [CommentController::class, 'update']);
     Route::post('logout', [AuthController::class, 'logout']);
 });
 

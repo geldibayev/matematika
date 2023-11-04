@@ -22,7 +22,7 @@ class StoreCommentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'term_id' => 'required|exists:terms,id|numeric',
+            'term_id' => 'required|numeric|exists:terms,id',
             'content' => 'required',
         ];
     }
