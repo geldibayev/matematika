@@ -23,7 +23,8 @@ class CommentController extends Controller
      */
     public function store(StoreCommentRequest $request)
     {
-        //
+        Comment::create($request->validated());
+        return auth()->user()->id;
     }
 
     /**
