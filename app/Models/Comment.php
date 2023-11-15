@@ -13,8 +13,8 @@ class Comment extends Model
 
     protected $casts = [
         'term_id' => 'integer',
-        'created_at' => 'date',
-        'updated_at' => 'date',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 
     protected $fillable = ['term_id', 'content', 'user_id'];

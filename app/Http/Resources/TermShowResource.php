@@ -22,8 +22,8 @@ class TermShowResource extends JsonResource
             'views' => $this->views,
             'katex' => $this->katex,
             'img' => $this->img,
-            'created_at' => $this->created_at,
-            'updated_at' => $this->updated_at,
+            'created_at' => $this->created_at->format('d.m.Y H:i:s'),
+            'updated_at' => $this->updated_at->format('d.m.Y H:i:s'),
             'category' => [
                 'category_id' => $this->category->id,
                 'category_name' => $this->category->category_name,
@@ -32,8 +32,8 @@ class TermShowResource extends JsonResource
                 return [
                     'comment_id' => $comment->id,
                     'content' => $comment->content,
-                    'created_at' => $comment->created_at,
-                    'updated_at' => $comment->updated_at,
+                    'created_at' => $comment->created_at->format('d.m.Y H:i:s'),
+                    'updated_at' => $comment->updated_at->format('d.m.Y H:i:s'),
                     'user' => [
                         'user_id' => $comment->user->id,
                         'user_name' => $comment->user->name,
