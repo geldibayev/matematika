@@ -12,6 +12,11 @@ class Term extends Model
 {
     use HasFactory;
 
+    protected $casts = [
+        'created_at' => 'date',
+        'updated_at' => 'date',
+    ];
+
     protected $fillable = [
         'term_qq', 'term_en', 'term_ru', 'katex', 'img', 'category_id', 'user_id'
     ];
