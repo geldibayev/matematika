@@ -28,8 +28,9 @@ class UserController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(User $user)
+    public function show()
     {
+        $user = auth()->user();
         return new UserResource($user);
     }
 
