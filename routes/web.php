@@ -13,8 +13,8 @@ Route::group(['prefix' => 'admin'],function (){
     Route::post('logout', [AdminController::class, 'logout'])->name('logout');
     Route::middleware(['auth', 'can:crud terms'])->group(function (){
         Route::get('/', [AdminController::class, 'home'])->name('admin');
-        Route::resource('user', UserController::class)->middleware('can:crud users');
-        Route::resource('term', TermController::class);
+        Route::resource('users', UserController::class)->middleware('can:crud users');
+        Route::resource('terms', TermController::class);
         Route::get('password-change', [UserController::class, 'password_change'])->name('password.change');
         Route::get('profile', [UserController::class, 'profile'])->name('profile');
         Route::post('password-change', [UserController::class, 'password_save'])->name('password.save');
