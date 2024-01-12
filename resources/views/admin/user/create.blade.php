@@ -3,7 +3,7 @@
 @section('content')
     <div class="py-2">
         <x-adminlte-card title="Paydalanıwshı jaratıw" maximizable theme="primary" icon="fas fa-fw fa-square-root-alt">
-            <form action="{{ route('user.store') }}" method="post">
+            <form action="{{ route('users.store') }}" method="post">
                 @csrf
                 <div class="row">
                     <x-adminlte-input name="name" label="Paydalanıwshı atı:" placeholder="Mısalı: Ruslan"

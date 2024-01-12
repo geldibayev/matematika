@@ -8,7 +8,7 @@
 @section('content')
     <div class="py-2">
         <x-adminlte-card title="Termin jaratıw" maximizable theme="primary" icon="fas fa-fw fa-square-root-alt">
-            <form action="{{ route('term.update', $term->id) }}" method="post">
+            <form action="{{ route('terms.update', $term->id) }}" method="post">
                 @csrf
                 @method('put')
                 <div class="row">

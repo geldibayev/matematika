@@ -3,7 +3,7 @@
 @section('content')
     <div class="py-2">
         <x-adminlte-card title="Paydalanıwshı maǵlıwmatların ózgertiw" maximizable theme="primary" icon="fas fa-fw fa-square-root-alt">
-            <form action="{{ route('user.update', $user->id) }}" method="post">
+            <form action="{{ route('users.update', $user->id) }}" method="post">
                 @csrf
                 @method('put')
                 <div class="row">

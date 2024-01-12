@@ -8,7 +8,7 @@
 @section('content')
     <div class="py-2">
         <x-adminlte-card title="Termin jaratıw" maximizable theme="primary" icon="fas fa-fw fa-square-root-alt">
-            <form action="{{ route('term.store') }}" method="post">
+            <form action="{{ route('terms.store') }}" method="post">
                 @csrf
                 <div class="row">
                     <x-adminlte-input name="term_qq" label="Termin qaraqalpaq tilinde:" placeholder="Mısalı: AKSIOMA"

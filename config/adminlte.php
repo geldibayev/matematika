@@ -304,14 +304,14 @@ return [
         ['header' => 'TERMENINLER'],
         [
             'text' => 'Terminler dizimi',
-            'url'  => 'admin/term',
+            'url'  => 'admin/terms',
             'icon' => 'fas fa-square-root-alt',
             'can' => 'crud terms'
         ],
         ['header' => 'PROFIL SAZLAMALARÍ'],
         [
             'text' => 'Paydalanıwshılar',
-            'url'  => 'admin/user',
+            'url'  => 'admin/users',
             'icon' => 'fas fa-fw fa-users',
             'can' => 'crud users'
         ],

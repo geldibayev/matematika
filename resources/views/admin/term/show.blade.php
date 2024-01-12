@@ -40,7 +40,7 @@
                 </table>
             </div>
             <div class="col-4 offset-4">
-                <a href="{{ route('term.index') }}" class="btn btn-primary w-100">Terminler dizimine qaytiw</a>
+                <a href="{{ route('terms.index') }}" class="btn btn-primary w-100">Terminler dizimine qaytiw</a>
             </div>
         </x-adminlte-card>
     </div>

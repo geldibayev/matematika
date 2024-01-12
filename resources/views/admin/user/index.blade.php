@@ -5,7 +5,7 @@
 @section('content_header')
     <div class="d-flex justify-content-between">
         <h1>Paydalanıwshılar dizimi</h1>
-        <a href="{{ route('user.create') }}" class="btn btn-primary">+ Jaratiw</a>
+        <a href="{{ route('users.create') }}" class="btn btn-primary">+ Jaratiw</a>
     </div>
 @endsection
 
@@ -42,10 +42,10 @@
                 <td>{{ $row->updated_at->format('d.m.Y, H:i:s') }}</td>
                 <td>
                     <div class="d-flex">
-                        <a href="{{ route('user.edit', $row->id) }}"
+                        <a href="{{ route('users.edit', $row->id) }}"
                            class="btn btn-xs btn-warning text-white mx-1 p-1" title="O‘zgartirish"><i
                                 class="fa fa-lg pt-1 fa-pen"></i></a>
-                        <form action="{{ route('user.destroy', $row->id) }}" method="post"
+                        <form action="{{ route('users.destroy', $row->id) }}" method="post"
                               onclick="return confirm('Ma‘lumotni o‘chirishni xohlaysizmi?')">
                             @csrf
                             @method('delete')
