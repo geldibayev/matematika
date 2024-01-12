@@ -38,7 +38,7 @@ class TermController extends Controller
         $data = $request->validated();
         $data['user_id'] = Auth::user()->getAuthIdentifier();
         Term::create($data);
-        return redirect(route('term.index'));
+        return redirect(route('terms.index'));
     }
 
     /**
@@ -66,7 +66,7 @@ class TermController extends Controller
     public function update(UpdateTermRequest $request, Term $term)
     {
         $term->update($request->validated());
-        return redirect(route('term.index'));
+        return redirect(route('terms.index'));
     }
 
     /**
@@ -75,6 +75,6 @@ class TermController extends Controller
     public function destroy(Term $term)
     {
         $term->delete();
-        return redirect(route('term.index'));
+        return redirect(route('terms.index'));
     }
 }
