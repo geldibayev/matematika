@@ -37,7 +37,7 @@ class UserController extends Controller
     {
         $user = User::create($request->except('_token', 'role_id'));
         $user->assignRole(Role::find($request->role_id)->name);
-        return redirect(route('user.index'));
+        return redirect(route('users.index'));
     }
 
     /**
@@ -69,7 +69,7 @@ class UserController extends Controller
             unset($data['password']);
         $user->update($data);
         $user->syncRoles(Role::find($request->role_id)->name);
-        return redirect(route('user.index'));
+        return redirect(route('users.index'));
     }
 
     /**
@@ -78,7 +78,7 @@ class UserController extends Controller
     public function destroy(User $user)
     {
         $user->delete();
-        return redirect(route('user.index'));
+        return redirect(route('users.index'));
     }
 
     public function password_change() {
