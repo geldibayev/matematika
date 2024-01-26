@@ -37,10 +37,10 @@ class DatabaseSeeder extends Seeder
 
         $super_admin->assignRole('super_admin');
         $commentator->assignRole('commentator');
-        Term::factory()->count(100)->create();
-        User::factory()->count(20)->afterCreating(function ($user){
-            $user->assignRole('user');
-        })->create();
-        Comment::factory()->count(200)->create();
+//        Term::factory()->count(100)->create();
+//        User::factory()->count(20)->afterCreating(function ($user){
+//            $user->assignRole('user');
+//        })->create();
+//        Comment::factory()->count(200)->create();
     }
 }

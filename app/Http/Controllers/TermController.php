@@ -2,13 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Term;
 use App\Http\Requests\StoreTermRequest;
 use App\Http\Requests\UpdateTermRequest;
+use App\Models\Term;
 use App\Models\TermCategory;
-use App\Models\User;
 use Illuminate\Support\Facades\Auth;
-use SebastianBergmann\Template\Template;
 
 class TermController extends Controller
 {
