@@ -24,22 +24,9 @@ class TermShowResource extends JsonResource
             'img' => $this->img,
             'created_at' => $this->created_at->format('d.m.Y H:i:s'),
             'updated_at' => $this->updated_at->format('d.m.Y H:i:s'),
-            'category' => [
-                'category_id' => $this->category->id,
-                'category_name' => $this->category->category_name,
-            ],
-            'comments' => $this->comments->map(function ($comment) {
-                return [
-                    'comment_id' => $comment->id,
-                    'content' => $comment->content,
-                    'created_at' => $comment->created_at->format('d.m.Y H:i:s'),
-                    'updated_at' => $comment->updated_at->format('d.m.Y H:i:s'),
-                    'user' => [
-                        'user_id' => $comment->user->id,
-                        'user_name' => $comment->user->name,
-                    ],
-                ];
-            }),
+            'category' => new CategoryResource($this->category),
+            'comments' => CommentListResource::collection($this->comments),
+            'images' => ImageResource::collection($this->images),
         ];
     }
 }
