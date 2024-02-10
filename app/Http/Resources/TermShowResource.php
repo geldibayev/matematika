@@ -21,7 +21,6 @@ class TermShowResource extends JsonResource
             'term_en' => $this->term_en,
             'views' => $this->views,
             'katex' => $this->katex,
-            'img' => $this->img,
             'created_at' => $this->created_at->format('d.m.Y H:i:s'),
             'updated_at' => $this->updated_at->format('d.m.Y H:i:s'),
             'category' => new CategoryResource($this->category),
