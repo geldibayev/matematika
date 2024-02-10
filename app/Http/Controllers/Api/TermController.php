@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\CategoryCollection;
 use App\Http\Resources\TermCollection;
 use App\Http\Resources\TermResource;
 use App\Http\Resources\TermShowResource;
