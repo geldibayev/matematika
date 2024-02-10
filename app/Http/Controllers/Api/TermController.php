@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\CategoryCollection;
+use App\Http\Resources\TermCollection;
 use App\Http\Resources\TermResource;
 use App\Http\Resources\TermShowResource;
 use App\Models\Term;
@@ -49,7 +50,7 @@ class TermController extends Controller
     public function category(Request $request, $category_id)
     {
         $terms = Term::where('category_id', $category_id)->get();
-        return new CategoryCollection(new Paginator($terms, 10));
+        return new TermCollection(new Paginator($terms, 10));
     }
 
     public function categories()
