@@ -5,6 +5,7 @@ namespace Database\Seeders;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use App\Models\Comment;
 use App\Models\Term;
+use App\Models\TikzImage;
 use App\Models\User;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Seeder;
@@ -42,5 +43,6 @@ class DatabaseSeeder extends Seeder
 //            $user->assignRole('user');
 //        })->create();
 //        Comment::factory()->count(200)->create();
+//        TikzImage::factory()->count(300)->create();
     }
 }

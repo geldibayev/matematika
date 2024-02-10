@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Term;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,7 +18,9 @@ class TikzImageFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'name' => fake()->word(),
+            'content' => fake()->paragraph(),
+            'term_id' => Term::inRandomOrder()->first()->id,
         ];
     }
 }
