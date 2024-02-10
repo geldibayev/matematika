@@ -19,7 +19,7 @@ class TermController extends Controller
      */
     public function index() : ResourceCollection
     {
-        $terms = Term::orderBy('views', 'desc')->get();
+        $terms = Term::orderBy('views', 'desc')->with('images')->get();
         return TermResource::collection(new Paginator($terms, 10));
     }
 

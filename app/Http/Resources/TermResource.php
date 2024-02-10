@@ -24,6 +24,7 @@ class TermResource extends JsonResource
                 'category_id' => $this->category->id,
                 'category_name' => $this->category->category_name,
             ],
+            'images' => ImageResource::collection($this->images),
             'created_at' => $this->created_at->format('d.m.Y H:i:s'),
             'updated_at' => $this->updated_at->format('d.m.Y H:i:s'),
         ];
