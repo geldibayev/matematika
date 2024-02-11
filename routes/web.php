@@ -21,6 +21,8 @@ Route::group(['prefix' => 'admin'],function (){
     });
 });
 
+Route::get('web-view/{term}', [\App\Http\Controllers\WebViewController::class, 'index']);
+
 Route::get('/', function () {
     return redirect(route('admin'));
 });
