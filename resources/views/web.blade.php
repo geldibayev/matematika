@@ -10,9 +10,15 @@
           integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
 </head>
 <body>
-<p class="text-center" id="formula">
-    {{ $term->katex }}
-</p>
+<div class="container">
+    <div class="row">
+        <div class="col-8 offset-2 mt-5">
+            <p class="text-center" id="formula">
+                {{ $term->katex }}
+            </p>
+        </div>
+    </div>
+</div>
 <script>
     document.addEventListener("DOMContentLoaded", function() {
         renderMathInElement(document.getElementById('formula'), {
