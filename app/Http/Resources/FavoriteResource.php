@@ -20,10 +20,7 @@ class FavoriteResource extends JsonResource
             'term_ru' => $this->term_ru,
             'term_en' => $this->term_en,
             'views' => $this->views,
-            'category' => [
-                'category_id' => $this->category_id->format('d.m.Y H:i:s'),
-                'category_name' => $this->category->category_name
-            ],
+            'category' => new CategoryResource($this->category),
             'created_at' => $this->created_at->format('d.m.Y H:i:s'),
             'updated_at' => $this->updated_at->format('d.m.Y H:i:s'),
         ];

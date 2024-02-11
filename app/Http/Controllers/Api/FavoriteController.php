@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Auth;
 
 class FavoriteController extends Controller
 {
-    public function toggle(Request $request, Term $term)
+    public function toggle(Term $term)
     {
         $user = Auth::user();
 
