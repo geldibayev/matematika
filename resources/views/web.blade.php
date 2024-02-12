@@ -12,7 +12,7 @@
 <body>
 <div class="container">
     <div class="row">
-        <div class="col-8 offset-2 mt-5">
+        <div class="">
             <p class="text-center" id="formula">
                 {{ $term->katex }}
             </p>
