@@ -24,7 +24,6 @@
     <strong>{{ $term->term_qq }}</strong> [<em>{{ $term->term_en }}, {{ $term->term_ru }}</em>]
     &ndash; {{ $term->katex }}
 </p>
-</body>
 <script>
     document.addEventListener("DOMContentLoaded", function () {
         renderMathInElement(document.getElementById('formula'), {
