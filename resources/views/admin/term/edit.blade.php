@@ -25,7 +25,7 @@
                                         fgroup-class="col-md-3" data-placeholder="Saylań ...">
                                         <option/>
                                         @foreach($categories as $category)
-                                            <option value="{{ $category->id }}" {{ $category->id === $term->category_id ? 'selected' : '' }}>{{ $category->category_name }} {{ $category->id == $term->category_id }}</option>
+                                            <option value="{{ $category->id }}" {{ $category->id == $term->category_id ? 'selected' : '' }}>{{ $category->category_name }}</option>
                                         @endforeach
                     </x-adminlte-select2>
                     <x-adminlte-input-file name="img" fgroup-class="col-md-3" label="Súwret" igroup-size="md" placeholder="Súwret saylań ...">
