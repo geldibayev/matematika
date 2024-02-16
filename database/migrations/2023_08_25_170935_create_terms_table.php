@@ -20,6 +20,7 @@ return new class extends Migration
             $table->unsignedInteger('views')->default(0);
             $table->foreignId('category_id')->constrained('term_categories');
             $table->foreignId('user_id')->constrained();
+            $table->tinyInteger('book_id')->default(1)->comment('First book = 1, Second book = 2');
             $table->timestamps();
         });
     }

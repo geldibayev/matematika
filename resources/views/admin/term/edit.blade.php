@@ -21,7 +21,7 @@
                     <x-adminlte-input name="term_en" label="Termin anglichan tilinde:" placeholder="Mısalı: AKSIOMA"
                                       value="{{ $term->term_en }}"
                                       fgroup-class="col-md-6" class="{{ $errors->has('term_en') ? 'is-invalid' : '' }}"/>
-                    <x-adminlte-select2 name="category_id" label="Kategoriyanı saylań:"
+                    <x-adminlte-select2 name="category_id" label="Kategoriyanı saylań: {{ $category->id === $term->category_id }}"
                                         fgroup-class="col-md-3" data-placeholder="Saylań ...">
                                         <option/>
                                         @foreach($categories as $category)
