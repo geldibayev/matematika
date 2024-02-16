@@ -21,11 +21,11 @@
                     <x-adminlte-input name="term_en" label="Termin anglichan tilinde:" placeholder="Mısalı: AKSIOMA"
                                       value="{{ $term->term_en }}"
                                       fgroup-class="col-md-6" class="{{ $errors->has('term_en') ? 'is-invalid' : '' }}"/>
-                    <x-adminlte-select2 name="category_id" label="Kategoriyanı saylań: {{ $category->id === $term->category_id }}"
+                    <x-adminlte-select2 name="category_id" label="Kategoriyanı saylań:"
                                         fgroup-class="col-md-3" data-placeholder="Saylań ...">
                                         <option/>
                                         @foreach($categories as $category)
-                                            <option value="{{ $category->id }}" {{ $category->id === $term->category_id ? 'selected' : '' }}>{{ $category->category_name }}</option>
+                                            <option value="{{ $category->id }}" {{ $category->id === $term->category_id ? 'selected' : '' }}>{{ $category->category_name }} {{ $category->id === $term->category_id }}</option>
                                         @endforeach
                     </x-adminlte-select2>
                     <x-adminlte-input-file name="img" fgroup-class="col-md-3" label="Súwret" igroup-size="md" placeholder="Súwret saylań ...">
