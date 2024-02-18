@@ -49,6 +49,11 @@ class TermController extends Controller
     public function category(Request $request, $category_id)
     {
         $terms = Term::where('category_id', $category_id)->get();
+        if ($terms->isEmpty()){
+            return response()->json([
+                'message' => 'Maǵlıwmat tabılmadı'
+            ], 404);
+        }
         return new TermCollection(new Paginator($terms, 10));
     }
 

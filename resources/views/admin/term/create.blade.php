@@ -30,18 +30,25 @@
                             <option value="{{ $category->id }}">{{ $category->category_name }}</option>
                         @endforeach
                     </x-adminlte-select2>
-                    <x-adminlte-input-file name="img" igroup-size="md" label="Súwret" fgroup-class="col-md-3"
-                                           placeholder="Súwret saylań ...">
-                        <x-slot name="prependSlot">
-                            <div class="input-group-text bg-primary">
-                                <i class="fas fa-upload"></i>
-                            </div>
-                        </x-slot>
-                    </x-adminlte-input-file>
+                    <div class="form-group col-md-3">
+                        <label for="img-btn">Súwret qosıw:</label>
+                        <div class="input-group">
+                            <button type="button" id="img-btn" class="btn w-100 btn-primary"><strong>+</strong> Súwret</button>
+                        </div>
+                    </div>
                 </div>
                 <div class="row">
                     <x-adminlte-textarea name="katex" rows=10 label="Tiykarǵı tekstti kiritiń:" fgroup-class="col-md-12"
                                          placeholder="Tiykarǵı tekstti kiritiń">{{ old('katex') }}</x-adminlte-textarea>
+                </div>
+                <div class="row" id="image-row">
+                    <div class="col-6">
+                        <input type="text" class="form-control mb-2" placeholder="Súwret atı...">
+                        <textarea class="form-control" name="img-1" id="" cols="30" rows="10"></textarea>
+                    </div>
+                    <div class="col-6">
+                        <div class="text-center"></div>
+                    </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
