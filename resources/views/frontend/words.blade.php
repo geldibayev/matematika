@@ -33,7 +33,7 @@
                                                 src="{{ asset('/frontend/assets/flag/en.png') }}"
                                                 width="18"
                                                 height="18"
-                                                alt="Русский"
+                                                alt="English"
                                                 class="me-1"
                                                 style="width: 24px; object-fit: contain; object-position: left"
                                             />
