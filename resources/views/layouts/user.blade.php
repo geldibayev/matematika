@@ -100,9 +100,9 @@
                                 Admin panel
                             </a>
                         @else
-                            <a href="{{ asset('/profiles') }}">
+                            <a href="{{ asset('/logout') }}">
                                 <i class="fas fa-user"></i>
-                                Profil
+                                Shıǵıw
                             </a>
                         @endif
                     @else
@@ -126,7 +126,8 @@
     <div class="container pt-4 text-light small">
         <div class="row">
             <div class="col-4 text-center">
-                Z-2020082938 – Matematika fanidan Qoraqalpoq tilidagi izohli lug‘at va uning onlayn-paltformasini yaratish
+                Z-2020082938 – Matematika fanidan Qoraqalpoq tilidagi izohli lug‘at va uning onlayn-paltformasini
+                yaratish
             </div>
             <div class="col-4 text-center"></div>
             <div class="col-4 text-center" style="text-align: right">

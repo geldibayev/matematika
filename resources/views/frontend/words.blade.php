@@ -16,14 +16,41 @@
         @foreach($data as $cat=>$item)
             <div class="card mb-2">
                 <div class="card-header">
-                    {{ $cat }}
+                    {{ $cat }} kategoriya
                 </div>
                 <div class="card-body">
                     <ul class="row">
                         @foreach($item as $val)
                             <li class="col-4">
-                                <a class="border rounded px-2 py-1 d-inline-block mb-1" href="{{ url('/term/' . $val['id']) }}">
-                                    {{ $val['term_qq'] }}
+                                <a class="border rounded px-2 py-1 d-block mb-1"
+                                   href="{{ url('/term/' . $val['id']) }}">
+                                    <div class="fw-bold">
+                                        {{ $val['term_qq'] }}
+                                    </div>
+                                    <div class="small">
+                                        <div>
+                                            <img
+                                                src="{{ asset('/frontend/assets/flag/en.png') }}"
+                                                width="18"
+                                                height="18"
+                                                alt="Русский"
+                                                class="me-1"
+                                                style="width: 24px; object-fit: contain; object-position: left"
+                                            />
+                                            {{ $val['term_en'] }}
+                                        </div>
+                                        <div>
+                                            <img
+                                                src="{{ asset('/frontend/assets/flag/ru.png') }}"
+                                                width="18"
+                                                height="18"
+                                                alt="Русский"
+                                                class="me-1"
+                                                style="width: 24px; object-fit: contain; object-position: left"
+                                            />
+                                            {{ $val['term_ru'] }}
+                                        </div>
+                                    </div>
                                 </a>
                             </li>
                         @endforeach
