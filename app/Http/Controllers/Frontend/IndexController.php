@@ -8,6 +8,7 @@ use App\Http\Resources\TermShowResource;
 use App\Models\Comment;
 use App\Models\Term;
 use App\Models\TermCategory;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\DB;
@@ -70,10 +71,18 @@ class IndexController extends Controller
         foreach ($terms as $term) {
             $terms_data .= "{ id: \"$term->id\", karakalpak: \"$term->term_qq\", russian: \"$term->term_qq\", english: \"$term->term_qq\" },";
         }
+        $more = Term::orderBy('views', 'desc')->take(5)->get();
+        $counter = [
+            'users' => DB::table('users')->count(),
+            'terms' => DB::table('terms')->count(),
+            'comments' => DB::table('comments')->count(),
+        ];
         $terms_data .= "\n]";
         return view('frontend.index', [
             'categories' => $categories,
             'term_array' => $terms_data,
+            'more' => $more,
+            'counter' => $counter,
         ]);
     }
 

@@ -37,6 +37,65 @@
                 <a class="column" href="{{ url('/category/' . $item['id']) }}">{{ $item['category_name'] }}</a>
             @endforeach
         </div>
+
+        <div class="my-5 h4 text-center">
+            EŃ KÓP OQÍLǴANLAR
+        </div>
+        @foreach($more as $item)
+            <a class="card mb-1 border-0 shadow" href="{{ url('/term/' . $item->id) }}">
+                <div class="card-body">
+                    <div class="fw-bold">
+                        {{ $item->term_qq }}
+                    </div>
+                    <div class="small">
+                        <i class="far fa-eye me-1"></i>
+                        oqıldı: {{ $item->views }}
+                    </div>
+                </div>
+            </a>
+        @endforeach
+        <div class="my-5 h4 text-center">
+            STATISTIKA
+        </div>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h2 class="card-title text-center border-bottom">
+                            {{ $counter['users'] }}
+                        </h2>
+                        <p class="card-text text-center">
+                            Paydalanıwshılar
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h2 class="card-title text-center border-bottom">
+                            {{ $counter['terms'] }}
+                        </h2>
+                        <p class="card-text text-center">
+                            Terminler
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h2 class="card-title text-center border-bottom">
+                            {{ $counter['comments'] }}
+                        </h2>
+                        <p class="card-text text-center">
+                            Pikirler
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </div>
 
 @endsection
