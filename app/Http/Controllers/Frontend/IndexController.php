@@ -72,10 +72,16 @@ class IndexController extends Controller
             $terms_data .= "{ id: \"$term->id\", karakalpak: \"$term->term_qq\", russian: \"$term->term_qq\", english: \"$term->term_qq\" },";
         }
         $more = Term::orderBy('views', 'desc')->take(5)->get();
+        $views_count = 0;
+        $views = Term::all();
+        foreach ($views as $view) {
+            $views_count += $view->views;
+        }
         $counter = [
             'users' => DB::table('users')->count(),
             'terms' => DB::table('terms')->count(),
             'comments' => DB::table('comments')->count(),
+            'views' => $views_count,
         ];
         $terms_data .= "\n]";
         return view('frontend.index', [

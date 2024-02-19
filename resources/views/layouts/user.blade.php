@@ -6,24 +6,21 @@
     <title>QQ MATH LEXICON</title>
     <link rel="stylesheet" href="https://unpkg.com/swiper@7/swiper-bundle.min.css"/>
     <link rel="preconnect" href="https://fonts.bunny.net"/>
-    <link rel="preconnect" href="https://fonts.googleapis.com"/>
-    <link rel="preconnect" href="https://fonts.gstatic.com"/>
-    <link rel="preconnect" href="https://fonts.gstatic.com"/>
     <link rel="stylesheet" href="{{ asset('/frontend/assets/css/templatemo-villa-agency.css') }}"/>
     <link rel="stylesheet" href="{{ asset('/frontend/assets/css/owl.css') }}"/>
     <link rel="stylesheet" href="{{ asset('/frontend/assets/css/animate.css') }}"/>
     <link rel="stylesheet" href="{{ asset('/frontend/assets/css/style.css') }}"/>
     <link rel="stylesheet" href="{{ asset('/frontend/vendor/bootstrap/css/bootstrap.min.css') }}"/>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&display=swap"
-        rel="stylesheet"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
           integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
           crossOrigin="anonymous" referrerPolicy="no-referrer"/>
     @yield('style')
 </head>
-<body>
+<body style="font-family: 'Noto Serif', serif;">
 
 <div id="js-preloader" class="js-preloader">
     <div class="preloader-inner">
@@ -126,7 +123,7 @@
     <div class="container pt-4 text-light small">
         <div class="row">
             <div class="col-4 text-center">
-                Z-2020082938 – Matematika fanidan Qoraqalpoq tilidagi izohli lug‘at va uning onlayn-paltformasini
+                IZ-2020082938 – Matematika fanidan Qoraqalpoq tilidagi izohli lug‘at va uning onlayn-paltformasini
                 yaratish
             </div>
             <div class="col-4 text-center"></div>

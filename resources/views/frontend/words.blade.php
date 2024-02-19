@@ -15,7 +15,7 @@
     <div class="container pt-4">
         @foreach($data as $cat=>$item)
             <div class="card mb-2">
-                <div class="card-header">
+                <div class="card-header fw-bold h4">
                     {{ $cat }} kategoriya
                 </div>
                 <div class="card-body">
