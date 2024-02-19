@@ -78,60 +78,50 @@
                 </div>
             </a>
         @endforeach
-        <div class="my-5 h4 text-center">
-            STATISTIKA
-        </div>
-        <div class="row row-cols-1 row-cols-md-4 g-4">
-            <div class="col">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <h2 class="card-title text-center border-bottom pb-3">
-                            {{ $counter['users'] }}
-                        </h2>
-                        <p class="card-text text-center">
-                            Paydalanıwshılar
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <h2 class="card-title text-center border-bottom pb-3">
-                            {{ $counter['terms'] }}
-                        </h2>
-                        <p class="card-text text-center">
-                            Terminler
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <h2 class="card-title text-center border-bottom pb-3">
-                            {{ $counter['comments'] }}
-                        </h2>
-                        <p class="card-text text-center">
-                            Pikirler
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <h2 class="card-title text-center border-bottom pb-3">
-                            {{ $counter['views'] }}
-                        </h2>
-                        <p class="card-text text-center">
-                            Jámi kórildi
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
 
+        <div class="fun-facts">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="wrapper">
+                            <div class="row">
+                                <div class="col-lg-3">
+                                    <div class="counter">
+                                        <h2 class="timer count-title count-number" data-to="{{ $counter['users'] }}"
+                                            data-speed="1000">{{ $counter['users'] }}</h2>
+                                        <p class="count-text ">Paydalanıwshılar</p>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3">
+                                    <div class="counter">
+                                        <h2 class="timer count-title count-number" data-to="{{ $counter['terms'] }}"
+                                            data-speed="1000">
+                                            {{ $counter['terms'] }}</h2>
+                                        <p class="count-text ">Terminler</p>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3">
+                                    <div class="counter">
+                                        <h2 class="timer count-title count-number" data-to="{{ $counter['comments'] }}"
+                                            data-speed="1000">
+                                            {{ $counter['comments'] }}</h2>
+                                        <p class="count-text ">Pikirler</p>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3">
+                                    <div class="counter">
+                                        <h2 class="timer count-title count-number" data-to="{{ $counter['views'] }}"
+                                            data-speed="1000">
+                                            {{ $counter['views'] }}</h2>
+                                        <p class="count-text ">Jámi kórildi</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
 @endsection
