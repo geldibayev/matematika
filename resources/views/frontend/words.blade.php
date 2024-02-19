@@ -19,9 +19,9 @@
                     {{ $cat }} kategoriya
                 </div>
                 <div class="card-body">
-                    <ul class="row">
+                    <ul class="row p-0 m-0">
                         @foreach($item as $val)
-                            <li class="col-4">
+                            <li class="col-md-4">
                                 <a class="border rounded px-2 py-1 d-block mb-1"
                                    href="{{ url('/term/' . $val['id']) }}">
                                     <div class="fw-bold">
