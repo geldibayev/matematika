@@ -56,7 +56,7 @@
 <header class="header-area header-sticky">
     <div class="container">
         <nav class="main-nav">
-            <h2 class="logo">
+            <h2 class="logo fw-bold">
                 MathLexicon
             </h2>
             <ul class="nav">
@@ -123,12 +123,22 @@
                 yaratish
             </div>
             <div class="col-4 text-center"></div>
-            <div class="col-4 text-center" style="text-align: right">
+            <div class="col-4 text-center mb-3" style="text-align: right">
                 <div>
                     &copy; 2023-{{ date('Y') }}
                 </div>
                 <div>
                     www.mathlexicon.uz
+                </div>
+                <div>
+                    <a href="#" class="bg-light rounded-circle d-inline-block p-2 mx-2"
+                       style="width: 38px; height: 38px">
+                        <i class="fab fa-google-play"></i>
+                    </a>
+                    <a href="#" class="bg-light rounded-circle d-inline-block p-2 mx-2"
+                       style="width: 38px; height: 38px">
+                        <i class="fab fa-app-store-ios"></i>
+                    </a>
                 </div>
             </div>
         </div>
