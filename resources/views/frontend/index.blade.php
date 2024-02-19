@@ -42,10 +42,34 @@
             EŃ KÓP OQÍLǴANLAR
         </div>
         @foreach($more as $item)
-            <a class="card mb-1 border-0 shadow" href="{{ url('/term/' . $item->id) }}">
+            <a class="card mb-2 shadow-sm" href="{{ url('/term/' . $item->id) }}">
                 <div class="card-body">
                     <div class="fw-bold">
                         {{ $item->term_qq }}
+                    </div>
+                    <div class="mx-3 small">
+                        <div>
+                            <img
+                                src="{{ asset('/frontend/assets/flag/ru.png') }}"
+                                width="18"
+                                height="18"
+                                alt="Русский"
+                                class="me-1"
+                                style="width: 24px; object-fit: contain; object-position: left"
+                            />
+                            {{ $item->term_ru }}
+                        </div>
+                        <div>
+                            <img
+                                src="{{ asset('/frontend/assets/flag/en.png') }}"
+                                width="18"
+                                height="18"
+                                alt="English"
+                                class="me-1"
+                                style="width: 24px; object-fit: contain; object-position: left"
+                            />
+                            {{ $item->term_en }}
+                        </div>
                     </div>
                     <div class="small">
                         <i class="far fa-eye me-1"></i>
@@ -61,7 +85,7 @@
             <div class="col">
                 <div class="card h-100">
                     <div class="card-body">
-                        <h2 class="card-title text-center border-bottom">
+                        <h2 class="card-title text-center border-bottom pb-3">
                             {{ $counter['users'] }}
                         </h2>
                         <p class="card-text text-center">
@@ -73,7 +97,7 @@
             <div class="col">
                 <div class="card h-100">
                     <div class="card-body">
-                        <h2 class="card-title text-center border-bottom">
+                        <h2 class="card-title text-center border-bottom pb-3">
                             {{ $counter['terms'] }}
                         </h2>
                         <p class="card-text text-center">
@@ -85,7 +109,7 @@
             <div class="col">
                 <div class="card h-100">
                     <div class="card-body">
-                        <h2 class="card-title text-center border-bottom">
+                        <h2 class="card-title text-center border-bottom pb-3">
                             {{ $counter['comments'] }}
                         </h2>
                         <p class="card-text text-center">
