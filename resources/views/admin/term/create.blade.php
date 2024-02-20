@@ -33,7 +33,7 @@
                     <div class="form-group col-md-3">
                         <label for="img-btn">Súwret qosıw:</label>
                         <div class="input-group">
-                            <button type="button" id="img-btn" class="btn w-100 btn-primary"><strong>+</strong> Súwret</button>
+                            <button type="button" id="img-btn" class="btn w-100 btn-primary" disabled><strong>+</strong> Súwret</button>
                         </div>
                     </div>
                 </div>
