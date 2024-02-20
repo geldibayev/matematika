@@ -23,8 +23,6 @@ class TermCategorySeeder extends Seeder
             ['category_name' => 'G', 'created_at' => now(), 'updated_at' => now()],
             ['category_name' => 'Ǵ', 'created_at' => now(), 'updated_at' => now()],
             ['category_name' => 'H', 'created_at' => now(), 'updated_at' => now()],
-            ['category_name' => 'X', 'created_at' => now(), 'updated_at' => now()],
-            ['category_name' => 'Í', 'created_at' => now(), 'updated_at' => now()],
             ['category_name' => 'I', 'created_at' => now(), 'updated_at' => now()],
             ['category_name' => 'J', 'created_at' => now(), 'updated_at' => now()],
             ['category_name' => 'K', 'created_at' => now(), 'updated_at' => now()],
@@ -32,7 +30,6 @@ class TermCategorySeeder extends Seeder
             ['category_name' => 'L', 'created_at' => now(), 'updated_at' => now()],
             ['category_name' => 'M', 'created_at' => now(), 'updated_at' => now()],
             ['category_name' => 'N', 'created_at' => now(), 'updated_at' => now()],
-            ['category_name' => 'Ń', 'created_at' => now(), 'updated_at' => now()],
             ['category_name' => 'O', 'created_at' => now(), 'updated_at' => now()],
             ['category_name' => 'Ó', 'created_at' => now(), 'updated_at' => now()],
             ['category_name' => 'P', 'created_at' => now(), 'updated_at' => now()],
@@ -47,7 +44,6 @@ class TermCategorySeeder extends Seeder
             ['category_name' => 'Z', 'created_at' => now(), 'updated_at' => now()],
             ['category_name' => 'C', 'created_at' => now(), 'updated_at' => now()],
             ['category_name' => 'Sh', 'created_at' => now(), 'updated_at' => now()],
-            ['category_name' => 'Ch', 'created_at' => now(), 'updated_at' => now()],
         ]);
     }
 }
