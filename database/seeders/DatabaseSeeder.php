@@ -24,18 +24,8 @@ class DatabaseSeeder extends Seeder
             PermissionSeeder::class,
         ]);
 
-        $super_admin = User::create([
-            'name' => 'Super Admin',
-            'email' => 'test@example.com',
-            'password' => 'Super#123'
-        ]);
-
-        $commentator = User::create([
-            'name' => 'Commentator',
-            'email' => 'comment@gmail.com',
-            'password' => 'Super#123'
-        ]);
-
+        $super_admin = User::create(['name' => 'Super Admin', 'email' => 'test@example.com', 'password' => 'Super#123']);
+        $commentator = User::create(['name' => 'Commentator', 'email' => 'comment@gmail.com', 'password' => 'Super#123']);
         $begench = User::create(['name' => 'begench', 'email' => 'begench@gmail.com', 'password' => 'Begench#2024']);
         $muhammed = User::create(['name' => 'muhammed', 'email' => 'muhammed@gmail.com', 'password' => 'Muhammed#2024']);
         $nawriz = User::create(['name' => 'nawriz', 'email' => 'nawriz@gmail.com', 'password' => 'Nawriz#2024']);
@@ -48,11 +38,8 @@ class DatabaseSeeder extends Seeder
         $nawriz->assignRole('admin');
         $damir->assignRole('admin');
 
-        Term::factory()->count(100)->create();
-        User::factory()->count(20)->afterCreating(function ($user){
-            $user->assignRole('user');
-        })->create();
-        Comment::factory()->count(200)->create();
-        TikzImage::factory()->count(300)->create();
+//        Term::factory()->count(100)->create();
+//        Comment::factory()->count(200)->create();
+//        TikzImage::factory()->count(300)->create();
     }
 }
