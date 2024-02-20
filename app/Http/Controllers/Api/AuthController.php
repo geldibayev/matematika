@@ -7,6 +7,7 @@ use App\Http\Requests\ApiUserRegisterRequest;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
@@ -23,19 +24,17 @@ class AuthController extends Controller
     {
         if(Auth::attempt($request->validated())) {
             $user = User::where('email', $request->email)->first();
-            $user->tokens()->delete();
 
             if ($user->hasRole('user') || $user->hasRole('commentator')) {
                 $token = $user->createToken('authToken')->plainTextToken;
                 return response()->json(['token' => $token], 200);
             }
-
         }
         return response()->json(['error' => 'Login yamasa parol qáte'], 401);
     }
 
-    public function logout() {
-        Auth::user()->tokens()->delete();
+    public function logout(Request $request) {
+        $request->user()->currentAccessToken()->delete();
         return response()->json(['message' => 'Siz sistemadan shıqtıńız ']);
     }
 }
