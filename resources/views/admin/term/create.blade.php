@@ -41,15 +41,6 @@
                     <x-adminlte-textarea name="katex" rows=10 label="Tiykarǵı tekstti kiritiń:" fgroup-class="col-md-12"
                                          placeholder="Tiykarǵı tekstti kiritiń">{{ old('katex') }}</x-adminlte-textarea>
                 </div>
-                <div class="row" id="image-row">
-                    <div class="col-6">
-                        <input type="text" class="form-control mb-2" placeholder="Súwret atı...">
-                        <textarea class="form-control" name="img-1" id="" cols="30" rows="10"></textarea>
-                    </div>
-                    <div class="col-6">
-                        <div class="text-center"></div>
-                    </div>
-                </div>
                 <div class="row">
                     <div class="col-md-12">
                         <p id="formula"></p>
