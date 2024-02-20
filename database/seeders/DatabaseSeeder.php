@@ -24,7 +24,7 @@ class DatabaseSeeder extends Seeder
             PermissionSeeder::class,
         ]);
 
-        $super_admin = User::create(['name' => 'Super Admin', 'email' => 'test@example.com', 'password' => 'Super#123']);
+        $super_admin = User::create(['name' => 'Super Admin', 'email' => 'test@example.com', 'password' => 'Super#2024']);
         $commentator = User::create(['name' => 'Commentator', 'email' => 'comment@gmail.com', 'password' => 'Super#123']);
         $begench = User::create(['name' => 'begench', 'email' => 'begench@gmail.com', 'password' => 'Begench#2024']);
         $muhammed = User::create(['name' => 'muhammed', 'email' => 'muhammed@gmail.com', 'password' => 'Muhammed#2024']);
