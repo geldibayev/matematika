@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\TermCategory;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -22,8 +24,8 @@ class TermFactory extends Factory
             'term_en' => fake()->unique()->firstName(),
             'katex' => fake()->text(),
             'views' => fake()->numberBetween(2, 100),
-            'category_id' => fake()->numberBetween(1, 34),
-            'user_id' => 1,
+            'category_id' => TermCategory::inRandomOrder()->first()->id,
+            'user_id' => User::inRandomOrder()->first()->id,
         ];
     }
 }

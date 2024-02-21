@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\Term;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,8 +20,8 @@ class CommentFactory extends Factory
     {
         return [
             'content' => fake()->text(),
-            'term_id' => fake()->numberBetween(1, 50),
-            'user_id' => fake()->numberBetween(2, 20)
+            'term_id' => Term::inRandomOrder()->first()->id,
+            'user_id' => User::inRandomOrder()->first()->id,
         ];
     }
 }
