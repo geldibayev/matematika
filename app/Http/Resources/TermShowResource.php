@@ -14,6 +14,7 @@ class TermShowResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $user = auth()->guard('sanctum')->user();
         return [
             'id' => $this->id,
             'term_qq' => $this->term_qq,
@@ -26,6 +27,7 @@ class TermShowResource extends JsonResource
             'category' => new CategoryResource($this->category),
             'comments' => CommentListResource::collection($this->comments),
             'images' => ImageResource::collection($this->images),
+            'is_saved' => $user ? $user->favorites->contains($this->id) : false,
         ];
     }
 }
