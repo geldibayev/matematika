@@ -20,6 +20,7 @@ Route::middleware('auth:sanctum')->group(function (){
 // terms show, search and categories
 Route::apiResource('term', TermController::class)->only(['index', 'show']);
 Route::get('search', [TermController::class, 'search']);
+Route::get('comments/{term}', [CommentController::class, 'show']);
 Route::get('categories', [TermController::class, 'categories']);
 Route::get('category/{category_id}', [TermController::class, 'category']);
 

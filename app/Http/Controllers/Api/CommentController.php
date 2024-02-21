@@ -5,11 +5,17 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreCommentRequest;
 use App\Http\Requests\UpdateCommentRequest;
+use App\Http\Resources\CommentListResource;
 use App\Http\Resources\CommentResource;
 use App\Models\Comment;
+use App\Models\Term;
 
 class CommentController extends Controller
 {
+    public function show(Term $term)
+    {
+        return CommentListResource::collection($term->comments);
+    }
     /**
      * Store a newly created resource in storage.
      */

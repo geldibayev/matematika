@@ -25,7 +25,7 @@ class TermShowResource extends JsonResource
             'created_at' => $this->created_at->format('d.m.Y H:i:s'),
             'updated_at' => $this->updated_at->format('d.m.Y H:i:s'),
             'category' => new CategoryResource($this->category),
-            'comments' => CommentListResource::collection($this->comments),
+            'comments_count' => $this->comments->count(),
             'images' => ImageResource::collection($this->images),
             'is_saved' => $user ? $user->favorites->contains($this->id) : false,
         ];
