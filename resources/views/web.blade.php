@@ -8,7 +8,7 @@
           integrity="sha384-GvrOXuhMATgEsSwCs4smul74iXGOixntILdUW9XmUC6+HX0sLNAK3q71HotJqlAn" crossorigin="anonymous">
 </head>
 <body>
-<p id="formula" style="color: #444444">
+<p id="formula" style="color: #222222">
     <strong>{{ $term->term_qq }}</strong> [<em>{{ $term->term_en }}, {{ $term->term_ru }}</em>]
     &ndash; {{ $term->katex }}
 </p>
