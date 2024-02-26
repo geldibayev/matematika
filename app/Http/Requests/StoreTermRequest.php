@@ -23,9 +23,9 @@ class StoreTermRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'term_qq' => 'required|max:255',
-            'term_ru' => 'required|max:255',
-            'term_en' => 'required|max:255',
+            'term_qq' => 'required|max:255|unique:terms',
+            'term_ru' => 'required|max:255|unique:terms',
+            'term_en' => 'required|max:255|unique:terms',
             'category_id' => 'required|exists:term_categories,id',
             'katex' => 'required'
         ];
@@ -40,10 +40,13 @@ class StoreTermRequest extends FormRequest
         return [
             'term_qq.required' => 'Maǵlıwmat kiritiliwi shárt',
             'term_qq.max' => 'Simvollardıń maksimal sanı 255',
+            'term_qq.unique' => 'Termin bazaǵa kiritilgen',
             'term_ru.required' => 'Maǵlıwmat kiritiliwi shárt',
             'term_ru.max' => 'Simvollardıń maksimal sanı 255',
+            'term_ru.unique' => 'Termin bazaǵa kiritilgen',
             'term_en.required' => 'Maǵlıwmat kiritiliwi shárt',
             'term_en.max' => 'Simvollardıń maksimal sanı 255',
+            'term_en.unique' => 'Termin bazaǵa kiritilgen',
             'category_id.required' => 'Maǵlıwmat kiritiliwi shárt',
             'katex.required' => 'Maǵlıwmat kiritiliwi shárt',
         ];
