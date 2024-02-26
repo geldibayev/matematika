@@ -36,7 +36,7 @@ class TermController extends Controller
         $data = $request->validated();
         $data['user_id'] = Auth::user()->getAuthIdentifier();
         Term::create($data);
-        return redirect(route('terms.index'));
+        return redirect(route('terms.create'));
     }
 
     /**
