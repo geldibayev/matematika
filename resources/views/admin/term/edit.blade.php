@@ -28,13 +28,12 @@
                                             <option value="{{ $category->id }}" {{ $category->id == $term->category_id ? 'selected' : '' }}>{{ $category->category_name }}</option>
                                         @endforeach
                     </x-adminlte-select2>
-                    <x-adminlte-input-file name="img" fgroup-class="col-md-3" label="Súwret" igroup-size="md" placeholder="Súwret saylań ...">
-                        <x-slot name="prependSlot">
-                            <div class="input-group-text bg-primary">
-                                <i class="fas fa-upload"></i>
-                            </div>
-                        </x-slot>
-                    </x-adminlte-input-file>
+                    <div class="form-group col-md-3">
+                        <label for="img-btn">Súwret qosıw:</label>
+                        <div class="input-group">
+                            <button type="button" id="img-btn" class="btn w-100 btn-primary" disabled><strong>+</strong> Súwret</button>
+                        </div>
+                    </div>
                 </div>
                 <div class="row">
                     <x-adminlte-textarea name="katex" rows=10 label="Tiykarǵı tekstti kiritiń:" fgroup-class="col-md-12"
