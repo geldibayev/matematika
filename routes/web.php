@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [IndexController::class, 'index']);
+Route::get('/tex', [IndexController::class, 'tex']);
 Route::get('/word-list', [WordController::class, 'word_list']);
 Route::get('/symbols', [WordController::class, 'symbols']);
 Route::get('/scientists', [WordController::class, 'scientists']);

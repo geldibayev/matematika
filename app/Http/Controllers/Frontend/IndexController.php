@@ -15,6 +15,10 @@ use Illuminate\Support\Facades\DB;
 
 class IndexController extends Controller
 {
+    public function tex() {
+        
+    }
+
     public function comment(Request $request, $term_id)
     {
         if (auth()->check()) {
