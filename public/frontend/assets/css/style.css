@@ -1,0 +1,15 @@
+.column-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 10px;
+    text-align: center;
+    margin-top: 1em;
+}
+
+.column {
+    display: block;
+    box-shadow: 0 0 5px -1px #eee;
+    border: 1px solid #eee;
+    border-radius: 7px;
+    padding: 1em 0;
+}
