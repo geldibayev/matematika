@@ -22,7 +22,15 @@ class StoreImageRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'image' => 'required'
+            'name' => 'sometimes',
+            'content' => 'required',
+        ];
+    }
+
+    public function messages()
+    {
+        return [
+            'content.required' => 'Maǵlıwmat kiritiliwi shárt',
         ];
     }
 }

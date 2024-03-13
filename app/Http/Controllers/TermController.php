@@ -78,7 +78,7 @@ class TermController extends Controller
         return redirect(route('terms.index'));
     }
 
-    public function getImage(TermController $term)
+    public function getImage(Term $term)
     {
         return view('admin.term.image', compact('term'));
     }

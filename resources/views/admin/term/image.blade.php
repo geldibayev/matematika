@@ -5,18 +5,23 @@
 @stop
 @section('content')
     <div class="py-2">
-        <x-adminlte-card title="Termin jaratıw" maximizable theme="primary" icon="fas fa-fw fa-square-root-alt">
-            <form action="{{ route('terms.store') }}" method="post">
+        <x-adminlte-card title="Súwret qosıw" maximizable theme="primary" icon="fas fa-fw fa-image">
+            <form action="{{ route('terms.image.save', $term) }}" method="post">
                 @csrf
                 <div class="row">
-                    <x-adminlte-input name="name" label="Termin qaraqalpaq tilinde:" placeholder="Mısalı: AKSIOMA"
+                    <x-adminlte-input label="Termin:" placeholder=""
+                                      fgroup-class="col-md-6"
+                                      name="term_id"
+                                      value="{{ $term->term_qq }}"
+                                      disabled/>
+                    <x-adminlte-input name="name" label="Súwret atı:" placeholder="Mısalı: 1-súwret"
                                       value="{{ old('name') }}"
                                       fgroup-class="col-md-6"
                                       class="{{ $errors->has('name') ? 'is-invalid' : '' }}"/>
                 </div>
                 <div class="row">
                     <x-adminlte-textarea name="content" rows=10 label="Tiykarǵı tekstti kiritiń:" fgroup-class="col-md-12"
-                                         placeholder="Tiykarǵı tekstti kiritiń">{{ old('content') }}</x-adminlte-textarea>
+                                         placeholder="Súwret kodin kiritiń">{{ old('content') }}</x-adminlte-textarea>
                 </div>
 
                 <div class="row">
