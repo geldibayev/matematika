@@ -17,7 +17,8 @@
                                       class="{{ $errors->has('name') ? 'is-invalid' : '' }}"/>
                 </div>
                 <div class="row">
-                    <x-adminlte-textarea name="content" rows=10 label="Tiykarǵı tekstti kiritiń:" fgroup-class="col-md-12"
+                    <x-adminlte-textarea name="content" rows=10 label="Tiykarǵı tekstti kiritiń:"
+                                         fgroup-class="col-md-12"
                                          placeholder="Súwret kodin kiritiń">{{ old('content') }}</x-adminlte-textarea>
                 </div>
 
@@ -28,6 +29,21 @@
                     </div>
                 </div>
             </form>
+        </x-adminlte-card>
+        <x-adminlte-card title="Súwretler" maximizable theme="primary" icon="fas fa-fw fa-image">
+            @if(!$term->images->isEmpty())
+                @foreach($term->images as $image)
+                    <div class="row">
+                        <div class="col-12">
+                            {{ $image->content }}
+                        </div>
+                    </div>
+                @endforeach
+            @else
+                <div class="row">
+                    <div class="col-12 text-center">Kiritilmegen</div>
+                </div>
+            @endif
         </x-adminlte-card>
     </div>
 @endsection
