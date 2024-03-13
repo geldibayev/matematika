@@ -7,6 +7,7 @@ use App\Http\Requests\StoreTermRequest;
 use App\Http\Requests\UpdateTermRequest;
 use App\Models\Term;
 use App\Models\TermCategory;
+use App\Models\TikzImage;
 use http\Env\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -83,8 +84,13 @@ class TermController extends Controller
         return view('admin.term.image', compact('term'));
     }
 
-    public function saveImage(StoreImageRequest $request, TermController $term)
+    public function saveImage(StoreImageRequest $request, Term $term)
     {
-        return $request;
+        $tikz_image = $request->validated();
+        $tikz_image['term_id'] = $term->id;
+
+        TikzImage::create($tikz_image);
+
+        return redirect(route('terms.image.get', $term));
     }
 }

@@ -40,6 +40,6 @@ class DatabaseSeeder extends Seeder
 
         Term::factory()->count(100)->create();
         Comment::factory()->count(200)->create();
-        TikzImage::factory()->count(300)->create();
+//        TikzImage::factory()->count(300)->create();
     }
 }
