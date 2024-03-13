@@ -39,18 +39,21 @@
                 <td>
                     <div class="d-flex">
                         <a href="{{ route('terms.edit', $row->id) }}"
-                           class="btn btn-xs btn-warning text-white mx-1 p-1" title="O‘zgartirish"><i
+                           class="btn btn-xs btn-warning text-white mx-1 p-1" title="Ózgertiw"><i
                                 class="fa fa-lg pt-1 fa-pen"></i></a>
                         <a href="{{ route('terms.show', $row->id) }}"
-                           class="btn btn-xs btn-info text-white mx-1 p-1" title="O‘zgartirish"><i
+                           class="btn btn-xs btn-info text-white mx-1 p-1" title="Kóriw"><i
                                 class="fa fa-lg pt-1 fa-eye"></i></a>
                         <form action="{{ route('terms.destroy', $row->id) }}" method="post"
                               onclick="return confirm('Ma‘lumotni o‘chirishni xohlaysizmi?')">
                             @csrf
                             @method('delete')
                             <button type="submit" class="btn btn-xs btn-danger text-white mx-1 p-1"><i
-                                    class="fa fa-lg pt-1 fa-trash"></i></button>
+                                    class="fa fa-lg pt-1 fa-trash" title="Óshiriw"></i></button>
                         </form>
+                        <a href="{{ route('terms.image.get', $row->id) }}" class="btn btn-xs btn-primary text-white mx-1 p-1" title="Súwret qosıw">
+                            <i class="fa fa-lg pt-1 fa-image"></i>
+                        </a>
                     </div>
                 </td>
             </tr>
