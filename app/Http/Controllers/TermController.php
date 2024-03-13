@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreImageRequest;
 use App\Http\Requests\StoreTermRequest;
 use App\Http\Requests\UpdateTermRequest;
 use App\Models\Term;
 use App\Models\TermCategory;
+use http\Env\Request;
 use Illuminate\Support\Facades\Auth;
 
 class TermController extends Controller
@@ -74,5 +76,15 @@ class TermController extends Controller
     {
         $term->delete();
         return redirect(route('terms.index'));
+    }
+
+    public function getImage(TermController $term)
+    {
+        return view('admin.term.image', compact('term'));
+    }
+
+    public function saveImage(StoreImageRequest $request, TermController $term)
+    {
+        return $request;
     }
 }

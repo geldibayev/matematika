@@ -37,8 +37,8 @@ Route::group(['prefix' => 'admin'], function () {
         Route::get('/', [AdminController::class, 'home'])->name('admin');
         Route::resource('users', UserController::class)->middleware('can:crud users');
         Route::resource('terms', TermController::class);
-        Route::get('terms/image/{term}', [TermController::class, 'image_get'])->name('terms.image.get');
-        Route::post('terms/image/{term}', [TermController::class, 'image_save'])->name('terms.image.save');
+        Route::get('terms/image/{term}', [TermController::class, 'getImage'])->name('terms.image.get');
+        Route::post('terms/image/{term}', [TermController::class, 'saveImage'])->name('terms.image.save');
         Route::get('password-change', [UserController::class, 'password_change'])->name('password.change');
         Route::get('profile', [UserController::class, 'profile'])->name('profile');
         Route::post('password-change', [UserController::class, 'password_save'])->name('password.save');
