@@ -22,15 +22,14 @@ class StoreImageRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'sometimes',
-            'content' => 'required',
+            'files' => 'required|mimes:jpg,png|max:102400',
         ];
     }
 
     public function messages()
     {
         return [
-            'content.required' => 'Maǵlıwmat kiritiliwi shárt',
+            'files.required' => 'Maǵlıwmat kiritiliwi shárt',
         ];
     }
 }

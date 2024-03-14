@@ -12,7 +12,14 @@
                                       name="term_id"
                                       value="{{ $term->term_qq }}"
                                       disabled/>
-                    <x-adminlte-input-file name="files[]" multiple accept=".jpg, .png" fgroup-class="col-md-6" label="Súwret qosıw" placeholder="Súwretti saylań">
+
+                    <x-adminlte-input-file name="files[]"
+                                           multiple
+                                           accept=".jpg, .png"
+                                           fgroup-class="col-md-6"
+                                           label="Súwret qosıw"
+                                           class="{{ $errors->has('files') ? 'is-invalid' : '' }}"
+                                           placeholder="Súwretti saylań">
                         <x-slot name="file-input">
                             <div class="input-group-text bg-primary">
                                 <i class="fas fa-image"></i>
