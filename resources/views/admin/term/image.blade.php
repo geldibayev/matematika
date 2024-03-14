@@ -1,15 +1,10 @@
 @extends('adminlte::page')
 @section('title', 'Súwret qosıw')
-@if(!$term->images->isEmpty())
-    @section('css')
-        <link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
-        <script src="https://tikzjax.com/v1/tikzjax.js"></script>
-    @endsection
-@endif
+@section('plugins.BsCustomFileInput', true)
 @section('content')
     <div class="py-2">
         <x-adminlte-card title="Súwret qosıw" maximizable theme="primary" icon="fas fa-fw fa-image">
-            <form action="{{ route('terms.image.save', $term) }}" method="post">
+            <form action="{{ route('terms.image.save', $term) }}" method="post" enctype="multipart/form-data">
                 @csrf
                 <div class="row">
                     <x-adminlte-input label="Termin:" placeholder=""
@@ -17,17 +12,25 @@
                                       name="term_id"
                                       value="{{ $term->term_qq }}"
                                       disabled/>
-                    <x-adminlte-input name="name" label="Súwret atı:" placeholder="Mısalı: 1-súwret"
-                                      value="{{ old('name') }}"
-                                      fgroup-class="col-md-6"
-                                      class="{{ $errors->has('name') ? 'is-invalid' : '' }}"/>
+                    <x-adminlte-input-file name="files[]" multiple accept=".jpg, .png" fgroup-class="col-md-6" label="Súwret qosıw" placeholder="Súwretti saylań">
+                        <x-slot name="file-input">
+                            <div class="input-group-text bg-primary">
+                                <i class="fas fa-image"></i>
+                            </div>
+                        </x-slot>
+                    </x-adminlte-input-file>
                 </div>
                 <div class="row">
-                    <x-adminlte-textarea name="content" rows=10 label="Tiykarǵı tekstti kiritiń:"
-                                         fgroup-class="col-md-12"
-                                         placeholder="Súwret kodin kiritiń">{{ old('content') }}</x-adminlte-textarea>
+                    <div class="col-12">
+                        @if(!$term->images->isEmpty())
+                            <div class="mt-5 mb-5 text-center">
+                                <img src="#" alt="#">
+                            </div>
+                        @else
+                            <h4 class="text-center text-danger mt-5 mb-5">Súwret kiritilmegen</h4>
+                        @endif
+                    </div>
                 </div>
-
                 <div class="row">
                     <div class="col-4 offset-4">
                         <x-adminlte-button class="btn w-100" type="submit" label="Saqlaw" theme="primary"
@@ -35,25 +38,6 @@
                     </div>
                 </div>
             </form>
-        </x-adminlte-card>
-        <x-adminlte-card title="Súwretler" maximizable theme="primary" icon="fas fa-fw fa-image">
-            @if(!$term->images->isEmpty())
-                @foreach($term->images as $image)
-                    <div class="container">
-                        <div class="row">
-                            <div class="col-12">
-                                <script type="text/tikz">
-                                    {{ $image->content }}
-                                </script>
-                            </div>
-                        </div>
-                    </div>
-                @endforeach
-            @else
-                <div class="row">
-                    <div class="col-12 text-center">Kiritilmegen</div>
-                </div>
-            @endif
         </x-adminlte-card>
     </div>
 @endsection
