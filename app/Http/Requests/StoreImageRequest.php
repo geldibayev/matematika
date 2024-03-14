@@ -30,6 +30,8 @@ class StoreImageRequest extends FormRequest
     {
         return [
             'files.required' => 'Maǵlıwmat kiritiliwi shárt',
+            'files.mimes' => 'Fayl formatı png yamasa jpg bolıwı kerek',
+            'files.max' => 'Fayldıń maksimal ólshemi 10 megabayt',
         ];
     }
 }
