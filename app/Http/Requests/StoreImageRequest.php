@@ -22,7 +22,8 @@ class StoreImageRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'files' => 'required|mimes:jpg,png|max:102400',
+            'files' => 'required',
+            'files.*' => 'mimes:png,jpg|max:10240',
         ];
     }
 
@@ -30,8 +31,8 @@ class StoreImageRequest extends FormRequest
     {
         return [
             'files.required' => 'Maǵlıwmat kiritiliwi shárt',
-            'files.mimes' => 'Fayl formatı png yamasa jpg bolıwı kerek',
-            'files.max' => 'Fayldıń maksimal ólshemi 10 megabayt',
+            'files.*.mimes' => 'Fayl formatı png yamasa jpg bolıwı kerek',
+            'files.*.max' => 'Fayldıń maksimal ólshemi 10 megabayt',
         ];
     }
 }

@@ -86,6 +86,7 @@ class TermController extends Controller
 
     public function saveImage(StoreImageRequest $request, Term $term)
     {
+        return $request;
         return redirect(route('terms.image.get', $term));
     }
 }
