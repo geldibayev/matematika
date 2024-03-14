@@ -1,6 +1,8 @@
 @extends('adminlte::page')
 @section('title', $term->term_qq)
 @section('css')
+    <link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
+    <script src="https://tikzjax.com/v1/tikzjax.js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-GvrOXuhMATgEsSwCs4smul74iXGOixntILdUW9XmUC6+HX0sLNAK3q71HotJqlAn" crossorigin="anonymous">
 @stop
 @section('content')
@@ -36,6 +38,15 @@
                     <tr>
                         <td colspan="2" id="formula">{{ $term->katex }}</td>
                     </tr>
+                    @if(!$term->images->isEmpty())
+                        @foreach($term->images as $image)
+                            <tr>
+                                <script type="text/tikz">
+                                    {{ $image->content }}
+                                </script>
+                            </tr>
+                        @endforeach
+                    @endif
                     </tbody>
                 </table>
             </div>

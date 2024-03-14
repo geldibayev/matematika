@@ -1,5 +1,9 @@
 @extends('adminlte::page')
 @section('title', 'Súwret qosıw')
+@section('css')
+    <link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
+    <script src="https://tikzjax.com/v1/tikzjax.js"></script>
+@endsection
 @section('content')
     <div class="py-2">
         <x-adminlte-card title="Súwret qosıw" maximizable theme="primary" icon="fas fa-fw fa-image">
@@ -33,9 +37,15 @@
         <x-adminlte-card title="Súwretler" maximizable theme="primary" icon="fas fa-fw fa-image">
             @if(!$term->images->isEmpty())
                 @foreach($term->images as $image)
-                    <div class="row">
-                        <div class="col-12">
-                            {{ $image->content }}
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-12">
+                                <div>
+                                    <script type="text/tikz">
+                                        {{ $image->content }}
+                                    </script>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 @endforeach
