@@ -1,9 +1,11 @@
 @extends('adminlte::page')
 @section('title', 'Súwret qosıw')
-@section('css')
-    <link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
-    <script src="https://tikzjax.com/v1/tikzjax.js"></script>
-@endsection
+@if(!$term->images->isEmpty())
+    @section('css')
+        <link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
+        <script src="https://tikzjax.com/v1/tikzjax.js"></script>
+    @endsection
+@endif
 @section('content')
     <div class="py-2">
         <x-adminlte-card title="Súwret qosıw" maximizable theme="primary" icon="fas fa-fw fa-image">
@@ -40,11 +42,9 @@
                     <div class="container">
                         <div class="row">
                             <div class="col-12">
-                                <div>
-                                    <script type="text/tikz">
-                                        {{ $image->content }}
-                                    </script>
-                                </div>
+                                <script type="text/tikz">
+                                    {{ $image->content }}
+                                </script>
                             </div>
                         </div>
                     </div>
