@@ -46,7 +46,6 @@
             <div class="col-lg-4 col-md-4 m-0">
                 <ul class="social-links m-0">
                     <li><a href="#"><i class="fab fa-google-play"></i></a></li>
-                    <li><a href="#"><i class="fab fa-app-store-ios"></i></a></li>
                 </ul>
             </div>
         </div>
@@ -62,27 +61,27 @@
             <ul class="nav">
                 <li>
                     <a href="{{ url('/') }}" @if(Request::is('/')) class="active" @endif>
-                        Bas menyu
+                        BAS MENYU
                     </a>
                 </li>
                 <li>
                     <a href="{{ url('/word-list') }}" @if(Request::is('word-list')) class="active" @endif>
-                        Sózler dizimi
+                        SÓZLER DIZIMI
                     </a>
                 </li>
                 <li>
                     <a href="{{ url('/symbols') }}" @if(Request::is('symbols')) class="active" @endif>
-                        Simvollar
+                        BELGILEWLER
                     </a>
                 </li>
                 <li>
                     <a href="{{ url('/scientists') }}" @if(Request::is('scientists')) class="active" @endif>
-                        Alımlar
+                        ALÍMLAR
                     </a>
                 </li>
                 <li>
                     <a href="{{ url('/about') }}" @if(Request::is('about')) class="active" @endif>
-                        Joybar haqqında
+                        JOYBAR HAQQÍNDA
                     </a>
                 </li>
                 <li>
@@ -90,18 +89,18 @@
                         @if(auth()->user()->roles[0]->name == 'super_admin')
                             <a href="{{ asset('/admin') }}">
                                 <i class="fas fa-user-tie"></i>
-                                Admin panel
+                                ADMIN PANEL
                             </a>
                         @else
                             <a href="{{ asset('/logout') }}">
                                 <i class="fas fa-user"></i>
-                                Shıǵıw
+                                SHÍǴÍW
                             </a>
                         @endif
                     @else
                         <a href="{{ asset('/login') }}">
                             <i class="fas fa-sign-in-alt"></i>
-                            Saytqa kiriw
+                            KIRIW
                         </a>
                     @endif
                 </li>
@@ -134,10 +133,6 @@
                     <a href="#" class="bg-light rounded-circle d-inline-block p-2 mx-2"
                        style="width: 38px; height: 38px">
                         <i class="fab fa-google-play"></i>
-                    </a>
-                    <a href="#" class="bg-light rounded-circle d-inline-block p-2 mx-2"
-                       style="width: 38px; height: 38px">
-                        <i class="fab fa-app-store-ios"></i>
                     </a>
                 </div>
             </div>

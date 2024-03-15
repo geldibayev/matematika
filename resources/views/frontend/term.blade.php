@@ -61,7 +61,7 @@
                     @endif
                 </div>
 
-                <div class="mb-3">
+                <div class="mb-3 text-black-50">
                     <div class="d-flex flex-row mb-1">
                         <img
                             src="{{ asset('/frontend/assets/flag/en.png') }}"

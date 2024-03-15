@@ -12,13 +12,8 @@ class WordController extends Controller
 {
     public function word_list()
     {
-        $cats = TermCategory::all();
-        $data = [];
-        foreach ($cats as $cat) {
-            $item = Term::where('category_id', $cat->id)->get()->toArray();
-            $data[$cat->category_name] = $item;
-        }
-        return view('frontend.words', ['data' => $data]);
+        $categories = TermCategory::all();
+        return view('frontend.words', compact('categories'));
     }
 
     public function symbols()
