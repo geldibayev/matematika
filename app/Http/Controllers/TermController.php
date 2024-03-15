@@ -95,4 +95,10 @@ class TermController extends Controller
         }
         return redirect(route('terms.image.get', $term));
     }
+
+    public function deleteImage(Term $term, TikzImage $img)
+    {
+        $img->delete();
+        return redirect(route('terms.image.get', $term));
+    }
 }

@@ -39,6 +39,7 @@ Route::group(['prefix' => 'admin'], function () {
         Route::resource('terms', TermController::class);
         Route::get('terms/image/{term}', [TermController::class, 'getImage'])->name('terms.image.get');
         Route::post('terms/image/{term}', [TermController::class, 'saveImage'])->name('terms.image.save');
+        Route::delete('terms/image/{term}/{img}', [TermController::class, 'deleteImage'])->name('terms.image.delete');
         Route::get('password-change', [UserController::class, 'password_change'])->name('password.change');
         Route::get('profile', [UserController::class, 'profile'])->name('profile');
         Route::post('password-change', [UserController::class, 'password_save'])->name('password.save');
