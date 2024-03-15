@@ -41,7 +41,7 @@
                 <div class="col-12">
                     @if(!$term->images->isEmpty())
                         @foreach($term->images as $img)
-                            <div class="mt-5 mb-5 text-center image-box">
+                            <div class="mt-5 mb-5 d-flex justify-content-center image-box">
                                 <form action="{{ route('terms.image.delete', ['term' => $term, 'img' => $img]) }}" method="post" class="delete-form"
                                       onsubmit="return confirm('Ma‘lumotni o‘chirishni xohlaysizmi?')">
                                     @csrf
