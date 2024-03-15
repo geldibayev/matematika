@@ -38,8 +38,8 @@ class DatabaseSeeder extends Seeder
         $nawriz->assignRole('admin');
         $damir->assignRole('admin');
 
-        Term::factory()->count(100)->create();
-        Comment::factory()->count(200)->create();
+//        Term::factory()->count(100)->create();
+//        Comment::factory()->count(200)->create();
 //        TikzImage::factory()->count(300)->create();
     }
 }
