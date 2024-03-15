@@ -50,7 +50,7 @@
                                         <i class="fa fa-lg pt-1 fa-trash" title="Óshiriw"></i>
                                     </button>
                                 </form>
-                                <img class="img-fluid img-bordered" src="{{ asset('storage/' . $img->url) }}" alt="{{ $term->name }}">
+                                <img class="img-md img-bordered" src="{{ asset('storage/' . $img->url) }}" alt="{{ $term->name }}">
                             </div>
                         @endforeach
                     @else
