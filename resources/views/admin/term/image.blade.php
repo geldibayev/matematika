@@ -30,9 +30,11 @@
                 <div class="row">
                     <div class="col-12">
                         @if(!$term->images->isEmpty())
-                            <div class="mt-5 mb-5 text-center">
-                                <img src="#" alt="#">
-                            </div>
+                            @foreach($term->images as $img)
+                                <div class="mt-5 mb-5 text-center">
+                                    <img class="img-fluid" src="{{ asset('storage/' . $img->url) }}" alt="{{ $term->name }}">
+                                </div>
+                            @endforeach
                         @else
                             <h4 class="text-center text-danger mt-5 mb-5">Súwret kiritilmegen</h4>
                         @endif

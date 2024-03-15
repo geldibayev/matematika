@@ -13,8 +13,7 @@ return new class extends Migration
     {
         Schema::create('tikz_images', function (Blueprint $table) {
             $table->id();
-            $table->string('name')->nullable();
-            $table->text('content');
+            $table->string('url');
             $table->foreignId('term_id')->constrained();
             $table->timestamps();
         });

@@ -10,8 +10,7 @@ class TikzImage extends Model
 {
     use HasFactory;
     protected $fillable = [
-        'name',
-        'content',
+        'url',
         'term_id',
     ];
     public function term(): BelongsTo

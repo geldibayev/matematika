@@ -86,7 +86,13 @@ class TermController extends Controller
 
     public function saveImage(StoreImageRequest $request, Term $term)
     {
-        return $request;
+        $files = $request->file('files');
+        foreach ($files as $file) {
+            TikzImage::create([
+                'url' => $file->store('images', 'public'),
+                'term_id' => $term->id,
+            ]);
+        }
         return redirect(route('terms.image.get', $term));
     }
 }
