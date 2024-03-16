@@ -34,14 +34,14 @@
     <div class="container">
         <div class="column-container">
             @foreach($categories as $item)
-                <a class="column" href="{{ url('/category/' . $item['id']) }}">{{ $item['category_name'] }}</a>
+                <a class="column text-black fw-bold" href="{{ url('/category/' . $item['id']) }}">{{ $item['category_name'] }}</a>
             @endforeach
         </div>
 
         <div class="my-5 h4 text-center">
             EŃ KÓP OQÍLǴANLAR
         </div>
-        @foreach($more as $item)
+        {{--@foreach($more as $item)
             <a class="card mb-2 shadow-sm" href="{{ url('/term/' . $item->id) }}">
                 <div class="card-body">
                     <div class="fw-bold">
@@ -77,7 +77,7 @@
                     </div>
                 </div>
             </a>
-        @endforeach
+        @endforeach--}}
 
         <div class="fun-facts">
             <div class="container">
