@@ -193,5 +193,5 @@
         <div style="margin-bottom: .5cm">
             <b>Eyler L.</b> (1707-1783) - matematik, mexanik hám fizik, Peterburg Ilimler Akademiyasınıń aǵzası.
         </div>
-
+    </div>
 @endsection

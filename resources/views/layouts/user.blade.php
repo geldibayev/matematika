@@ -11,17 +11,19 @@
     <link rel="stylesheet" href="{{ asset('/frontend/assets/css/animate.css') }}"/>
     <link rel="stylesheet" href="{{ asset('/frontend/assets/css/style.css') }}"/>
     <link rel="stylesheet" href="{{ asset('/frontend/vendor/bootstrap/css/bootstrap.min.css') }}"/>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap"
-          rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: "Jura";
+            src: url('{{ asset('frontend/assets/webfonts/font.woff') }}') format('woff');
+        }
+    </style>
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
           integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
           crossOrigin="anonymous" referrerPolicy="no-referrer"/>
     @yield('style')
 </head>
-<body style="font-family: 'Noto Serif', serif;">
+<body style="font-family: 'Jura', sans-serif; font-size: 14pt">
 
 <div id="js-preloader" class="js-preloader">
     <div class="preloader-inner">
@@ -35,18 +37,18 @@
 </div>
 
 <div class="sub-header">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-8 col-md-8 m-0">
+    <div class="container-fluid">
+        <div class="d-flex">
+            <div class="py-2 w-100">
                 <ul class="info m-0">
                     <li><i class="fa fa-envelope"></i> info@mathlexicon.uz</li>
                     <li><i class="fa fa-map"></i> QR, Nókis qalası, Ch.Abdirov kóshesi 1-úy</li>
                 </ul>
             </div>
-            <div class="col-lg-4 col-md-4 m-0">
-                <ul class="social-links m-0">
-                    <li><a href="#"><i class="fab fa-google-play"></i></a></li>
-                </ul>
+            <div class="py-2 flex-shrink-1">
+                <a href="#">
+                    <img src="https://cdni.comss.net/logo/gp.png" alt="" style="width: 24px">
+                </a>
             </div>
         </div>
     </div>
@@ -60,27 +62,27 @@
             </h2>
             <ul class="nav">
                 <li>
-                    <a href="{{ url('/') }}" @if(Request::is('/')) class="active" @endif>
+                    <a href="{{ url('/') }}" @if(Request::is('/')) class="active fw-bold" @endif>
                         BAS MENYU
                     </a>
                 </li>
                 <li>
-                    <a href="{{ url('/word-list') }}" @if(Request::is('word-list')) class="active" @endif>
+                    <a href="{{ url('/word-list') }}" @if(Request::is('word-list')) class="active fw-bold" @endif>
                         SÓZLER DIZIMI
                     </a>
                 </li>
                 <li>
-                    <a href="{{ url('/symbols') }}" @if(Request::is('symbols')) class="active" @endif>
+                    <a href="{{ url('/symbols') }}" @if(Request::is('symbols')) class="active fw-bold" @endif>
                         BELGILEWLER
                     </a>
                 </li>
                 <li>
-                    <a href="{{ url('/scientists') }}" @if(Request::is('scientists')) class="active" @endif>
+                    <a href="{{ url('/scientists') }}" @if(Request::is('scientists')) class="active fw-bold" @endif>
                         ALÍMLAR
                     </a>
                 </li>
                 <li>
-                    <a href="{{ url('/about') }}" @if(Request::is('about')) class="active" @endif>
+                    <a href="{{ url('/about') }}" @if(Request::is('about')) class="active fw-bold" @endif>
                         JOYBAR HAQQÍNDA
                     </a>
                 </li>

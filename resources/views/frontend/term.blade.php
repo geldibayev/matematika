@@ -10,16 +10,12 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"
             integrity="sha512-iWiuBS5nt6r60fCz26Nd0Zqe0nbk1ZTIQbl3Kv7kYsX+yKMUFHzjaH2+AnM6vp2Xs+gNmaBAVWJjSmuPw76Efg=="
             crossOrigin="anonymous"></script>
-    @if(count($data->images))
-        <link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css"/>
-        <script src="https://tikzjax.com/v1/tikzjax.js"></script>
-    @endif
 @endsection
 
 @section('content')
     <div class="container">
         <nav aria-label="breadcrumb" class="my-3 mx-5">
-            <ol class="breadcrumb">
+            <ol class="breadcrumb fw-bold">
                 <li class="breadcrumb-item">
                     <a href="{{ url('/') }}">
                         <i class="fa fa-home me-1"></i>
@@ -41,10 +37,13 @@
             <div class="card-body shadow p-4">
                 <div class="d-flex border-bottom mb-3">
                     <div class="mb-3 flex-grow-1">
-                        <div class="h4">
-                            <b>{{ $data->term_qq }}</b>
+                        <div>
+                            <div class="h3 fw-bold d-inline-block">{{ $data->term_qq }}</div>
+                            <span class="text-black-50 fst-italic">
+                                [eng: {{ $data->term_en }}, рус: {{ $data->term_ru }}]
+                            </span>
                         </div>
-                        <div class="code small">
+                        <div class="code small text-black-50">
                             <div class="me-3 d-inline-block">
                                 <i class="far fa-eye me-1"></i> {{ $data->views }}
                             </div>
@@ -60,45 +59,28 @@
                         </div>
                     @endif
                 </div>
-
-                <div class="mb-3 text-black-50">
-                    <div class="d-flex flex-row mb-1">
-                        <img
-                            src="{{ asset('/frontend/assets/flag/en.png') }}"
-                            width="24"
-                            height="24"
-                            alt="English"
-                            class="me-2"
-                            style="width: 24px; object-fit: contain; object-position: left"
-                        />
-                        {{ $data->term_en }}
-                    </div>
-                    <div class="d-flex flex-row">
-                        <img
-                            src="{{ asset('/frontend/assets/flag/ru.png') }}"
-                            width="24"
-                            height="24"
-                            alt="Русский"
-                            class="me-2"
-                            style="width: 24px; object-fit: contain; object-position: left"
-                        />
-                        {{ $data->term_ru }}
-                    </div>
-                </div>
-                <div class="text-black-50 mb-3" id="formula">
+                <div style="text-align: justify;" id="formula">
+                    {{ $data->term_qq }}
+                    <i>
+                        [en: {{ $data->term_en }}, ru: {{ $data->term_ru }}]
+                    </i>
+                    –
                     {{ $data->katex }}
                 </div>
                 <script type="module" src="{{ asset('/frontend/assets/js/katex.js') }}"></script>
                 @if(count($data->images))
                     <div class="row">
+                        @php
+                            $i = 1;
+                        @endphp
                         @foreach($data->images as $image)
                             <div class="col-md-6 mb-2">
                                 <div class="card border-0">
                                     <div class="card-body d-flex justify-content-center">
-                                        <script type="text/tikz">{{ $image->content }}</script>
+                                        <img src="{{ asset('/storage/' . $image->url) }}" alt="" class="w-25">
                                     </div>
                                     <div class="text-center small fw-bold text-black-50">
-                                        {{ $image->name }}
+                                        {{ $i++ }}-súwret.
                                     </div>
                                 </div>
                             </div>

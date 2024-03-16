@@ -14,11 +14,13 @@
 
     <div class="container pt-4">
         @foreach($categories as $category)
-            <div class="card mb-2">
-                <div class="card-header fw-bold">{{ $category->category_name }}</div>
-                <ol class="row small">
+            <div class="card border-0 h4 fw-bold">
+                {{ $category->category_name }}
+            </div>
+            <div class="card mb-3" style="border: 0; border-left: 2px solid #ddd; border-radius: 0; padding-left: .8em">
+                <ul style="margin-right: 2em">
                     @foreach($category->terms as $term)
-                        <li class="col-4">
+                        <li style="list-style: disc;" class="mb-2">
                             <a href="{{ url('/term/' . $term->id) }}">
                                 <div class="d-inline-block fw-bold">
                                     {{ $term->term_qq }}
@@ -29,7 +31,7 @@
                             </a>
                         </li>
                     @endforeach
-                </ol>
+                </ul>
             </div>
         @endforeach
         {{--@foreach($data as $cat=>$item)
