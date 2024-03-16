@@ -10,7 +10,7 @@
                 </h2>
                 <div class="row">
                     <div class="col-md-3"></div>
-                    <div class="col-md-6">
+                    <div class="col-md-6 fw-bold">
                         Platforma 2023-jıldıń 1-aprel sánesinde Berdaq atındaǵı Qaraqalpaq mámleketlik
                         universiteti Matematika fakulteti, Funkcionallıq analiz, algebra hám geometriya
                         kafedrası baslıǵı, docent Tuwelbay Kurbanbaev baslaması menen «IZ-2020082938 –
@@ -34,45 +34,22 @@
     <div class="container">
         <div class="column-container">
             @foreach($categories as $item)
-                <a class="column" href="{{ url('/category/' . $item['id']) }}">{{ $item['category_name'] }}</a>
+                <a class="column text-black fw-bold border"
+                   href="{{ url('/category/' . $item['id']) }}">{{ $item['category_name'] }}</a>
             @endforeach
         </div>
 
-        <div class="my-5 h4 text-center">
+        <div class="my-5 h3 text-center fw-bold">
             EŃ KÓP OQÍLǴANLAR
         </div>
         @foreach($more as $item)
-            <a class="card mb-2 shadow-sm" href="{{ url('/term/' . $item->id) }}">
+            <a class="card mb-2" style="border: 1px solid #eee" href="{{ url('/term/' . $item->id) }}">
                 <div class="card-body">
-                    <div class="fw-bold">
+                    <div class="fw-bold text-black">
                         {{ $item->term_qq }}
-                    </div>
-                    <div class="mx-3 small">
-                        <div>
-                            <img
-                                src="{{ asset('/frontend/assets/flag/ru.png') }}"
-                                width="18"
-                                height="18"
-                                alt="Русский"
-                                class="me-1"
-                                style="width: 24px; object-fit: contain; object-position: left"
-                            />
-                            {{ $item->term_ru }}
-                        </div>
-                        <div>
-                            <img
-                                src="{{ asset('/frontend/assets/flag/en.png') }}"
-                                width="18"
-                                height="18"
-                                alt="English"
-                                class="me-1"
-                                style="width: 24px; object-fit: contain; object-position: left"
-                            />
-                            {{ $item->term_en }}
-                        </div>
+                        <small>[{{ $item->term_en }}, {{ $item->term_ru }}]</small>
                     </div>
                     <div class="small">
-                        <i class="far fa-eye me-1"></i>
                         oqıldı: {{ $item->views }}
                     </div>
                 </div>
@@ -89,7 +66,7 @@
                                     <div class="counter">
                                         <h2 class="timer count-title count-number" data-to="{{ $counter['users'] }}"
                                             data-speed="1000">{{ $counter['users'] }}</h2>
-                                        <p class="count-text ">Paydalanıwshılar</p>
+                                        <p class="count-text mt-2">Paydalanıwshılar</p>
                                     </div>
                                 </div>
                                 <div class="col-lg-3">
@@ -97,7 +74,7 @@
                                         <h2 class="timer count-title count-number" data-to="{{ $counter['terms'] }}"
                                             data-speed="1000">
                                             {{ $counter['terms'] }}</h2>
-                                        <p class="count-text ">Terminler</p>
+                                        <p class="count-text mt-2">Terminler</p>
                                     </div>
                                 </div>
                                 <div class="col-lg-3">
@@ -105,7 +82,7 @@
                                         <h2 class="timer count-title count-number" data-to="{{ $counter['comments'] }}"
                                             data-speed="1000">
                                             {{ $counter['comments'] }}</h2>
-                                        <p class="count-text ">Pikirler</p>
+                                        <p class="count-text mt-2">Pikirler</p>
                                     </div>
                                 </div>
                                 <div class="col-lg-3">
@@ -113,7 +90,7 @@
                                         <h2 class="timer count-title count-number" data-to="{{ $counter['views'] }}"
                                             data-speed="1000">
                                             {{ $counter['views'] }}</h2>
-                                        <p class="count-text ">Jámi kórildi</p>
+                                        <p class="count-text mt-2">Jámi kórildi</p>
                                     </div>
                                 </div>
                             </div>
