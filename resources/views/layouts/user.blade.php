@@ -37,17 +37,24 @@
 </div>
 
 <div class="sub-header">
-    <div class="container-fluid">
+    <div class="container">
         <div class="d-flex">
-            <div class="py-2 w-100">
-                <ul class="info m-0">
-                    <li><i class="fa fa-envelope"></i> info@mathlexicon.uz</li>
-                    <li><i class="fa fa-map"></i> QR, Nókis qalası, Ch.Abdirov kóshesi 1-úy</li>
-                </ul>
+            <div class="py-2 w-100 info" style="font-size: 14px;">
+                <div class="d-inline-block me-4">
+                    <i class="fa fa-envelope"></i> info@mathlexicon.uz
+                </div>
+                <div class="d-inline-block">
+                    <i class="fa fa-map"></i> QR, Nókis qalası, Ch.Abdirov kóshesi 1-úy
+                </div>
             </div>
-            <div class="py-2 flex-shrink-1">
-                <a href="#">
-                    <img src="https://cdni.comss.net/logo/gp.png" alt="" style="width: 24px">
+            <div class="py-1 flex-shrink-1">
+                <a href="#" class="btn btn-outline-primary btn-sm">
+                    <div class="d-flex">
+                        <img src="https://cdni.comss.net/logo/gp.png" alt=""
+                             style="width: 20px; height: 20px; margin-right: .5em"
+                             class="d-inline">
+                        <div class="d-inline-block">PlayMarket</div>
+                    </div>
                 </a>
             </div>
         </div>
@@ -67,7 +74,8 @@
                     </a>
                 </li>
                 <li>
-                    <a href="{{ url('/word-list') }}" @if(Request::is('word-list')) class="active fw-bold" @endif>
+                    <a href="{{ url('/word-list') }}"
+                       @if(Request::is('word-list') || Request::is('category*') || Request::is('/term*')) class="active fw-bold" @endif>
                         SÓZLER DIZIMI
                     </a>
                 </li>
