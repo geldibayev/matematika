@@ -10,7 +10,7 @@
                 </h2>
                 <div class="row">
                     <div class="col-md-3"></div>
-                    <div class="col-md-6">
+                    <div class="col-md-6 fw-bold">
                         Platforma 2023-jıldıń 1-aprel sánesinde Berdaq atındaǵı Qaraqalpaq mámleketlik
                         universiteti Matematika fakulteti, Funkcionallıq analiz, algebra hám geometriya
                         kafedrası baslıǵı, docent Tuwelbay Kurbanbaev baslaması menen «IZ-2020082938 –
