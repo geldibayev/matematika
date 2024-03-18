@@ -65,7 +65,7 @@
     <div class="container">
         <nav class="main-nav">
             <h2 class="logo fw-bold">
-                MathLexicon
+                <a href="{{ url('/') }}" class="text-black">MathLexicon</a>
             </h2>
             <ul class="nav">
                 <li>
@@ -75,8 +75,8 @@
                 </li>
                 <li>
                     <a href="{{ url('/word-list') }}"
-                       @if(Request::is('word-list') || Request::is('category*') || Request::is('/term*')) class="active fw-bold" @endif>
-                        SÓZLER DIZIMI
+                       @if(Request::is('word-list') || Request::is('category*') || Request::is('term*')) class="active fw-bold" @endif>
+                        TERMINLER
                     </a>
                 </li>
                 <li>
@@ -140,9 +140,11 @@
                     www.mathlexicon.uz
                 </div>
                 <div>
-                    <a href="#" class="bg-light rounded-circle d-inline-block p-2 mx-2"
-                       style="width: 38px; height: 38px">
-                        <i class="fab fa-google-play"></i>
+                    <a href="#" class="bg-light rounded-circle d-inline-block"
+                       style="width: 35px; height: 35px">
+                        <img src="https://cdni.comss.net/logo/gp.png" alt=""
+                             style="width: 20px; height: 20px; margin-right: .5em"
+                             class="mx-1 my-2">
                     </a>
                 </div>
             </div>
