@@ -24,7 +24,8 @@ class FavoriteController extends Controller
 
     public function user_favorites()
     {
-        $user = Auth::user();
-        return FavoriteResource::collection(new Paginator($user->favorites, 5));
+        $favorites = auth()->user()->favorites()->paginate(5);
+
+        return FavoriteResource::collection($favorites);
     }
 }
