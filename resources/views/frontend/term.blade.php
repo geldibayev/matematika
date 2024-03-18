@@ -65,10 +65,12 @@
                     @endif
                 </div>
                 <div style="text-align: justify;" id="formula">
-                    {{ $data->term_qq }}
-                    <i>
-                        [en: {{ $data->term_en }}, ru: {{ $data->term_ru }}]
-                    </i>
+                    <div class="fw-bold d-inline-block">
+                        {{ $data->term_qq }}
+                        <i>
+                            [en: {{ $data->term_en }}, ru: {{ $data->term_ru }}]
+                        </i>
+                    </div>
                     –
                     {{ $data->katex }}
                 </div>
