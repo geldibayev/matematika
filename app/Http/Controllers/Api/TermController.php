@@ -10,17 +10,16 @@ use App\Models\Term;
 use App\Models\TermCategory;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\ResourceCollection;
-use Illuminate\Pagination\Paginator;
 
 class TermController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index() : ResourceCollection
+    public function index(): ResourceCollection
     {
-        $terms = Term::orderBy('views', 'desc')->with('images')->get();
-        return TermResource::collection(new Paginator($terms, 10));
+        $terms = Term::orderBy('views', 'desc')->with('images')->paginate(10);
+        return TermResource::collection($terms);
     }
 
     /**
@@ -29,32 +28,35 @@ class TermController extends Controller
     public function show(Term $term)
     {
         $term->increment('views');
-
         return new TermShowResource($term);
     }
 
-    public function search(Request $request) : ResourceCollection
+    public function search(Request $request)
     {
         $search = $request->input('search');
-        return TermResource::collection(
-            new Paginator(
-                Term::where('term_qq', 'like', '%' . $search . '%')
-                    ->orWhere('term_ru', 'like', '%' . $search . '%')
-                    ->orWhere('term_en', 'like', '%' . $search . '%')
-                    ->get(),
-                10
-            ));
-    }
+        $terms = Term::where('term_qq', 'like', $search . '%')
+            ->orWhere('term_ru', 'like', $search . '%')
+            ->orWhere('term_en', 'like', $search . '%')
+            ->paginate(10);
 
-    public function category(Request $request, $category_id)
-    {
-        $terms = Term::where('category_id', $category_id)->get();
-        if ($terms->isEmpty()){
+        if ($terms->isEmpty()) {
             return response()->json([
                 'message' => 'Maǵlıwmat tabılmadı'
             ], 404);
         }
-        return new TermCollection(new Paginator($terms, 10));
+
+        return TermResource::collection($terms);
+    }
+
+    public function category(Request $request, $category_id)
+    {
+        $terms = Term::where('category_id', $category_id)->paginate(10);
+        if ($terms->isEmpty()) {
+            return response()->json([
+                'message' => 'Maǵlıwmat tabılmadı'
+            ], 404);
+        }
+        return new TermCollection($terms);
     }
 
     public function categories()
