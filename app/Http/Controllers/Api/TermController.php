@@ -18,7 +18,7 @@ class TermController extends Controller
      */
     public function index(): ResourceCollection
     {
-        $terms = Term::orderBy('views', 'desc')->with('images')->paginate(10);
+        $terms = Term::orderBy('views', 'desc')->with('images')->get();
         return TermResource::collection($terms);
     }
 
@@ -37,7 +37,7 @@ class TermController extends Controller
         $terms = Term::where('term_qq', 'like', $search . '%')
             ->orWhere('term_ru', 'like', $search . '%')
             ->orWhere('term_en', 'like', $search . '%')
-            ->paginate(10);
+            ->get();
 
         if ($terms->isEmpty()) {
             return response()->json([
@@ -50,7 +50,7 @@ class TermController extends Controller
 
     public function category(Request $request, $category_id)
     {
-        $terms = Term::where('category_id', $category_id)->paginate(10);
+        $terms = Term::where('category_id', $category_id)->get();
         if ($terms->isEmpty()) {
             return response()->json([
                 'message' => 'Maǵlıwmat tabılmadı'
