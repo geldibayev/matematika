@@ -24,7 +24,6 @@
                     </i>
                 </div>
                 <div class="small" style="text-align: justify">
-                    {{ date('d.m.Y H:i', strtotime($term->created_at)) }},
                     {{ $term->views }} márte oqılǵan
                 </div>
             </a>

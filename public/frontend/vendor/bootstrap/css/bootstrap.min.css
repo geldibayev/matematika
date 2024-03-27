@@ -4991,7 +4991,8 @@ textarea.form-control-lg {
     font-size: var(--bs-breadcrumb-font-size);
     list-style: none;
     background-color: var(--bs-breadcrumb-bg);
-    border-radius: var(--bs-breadcrumb-border-radius)
+    border-radius: var(--bs-breadcrumb-border-radius);
+    color: #f35525;
 }
 
 .breadcrumb-item + .breadcrumb-item {

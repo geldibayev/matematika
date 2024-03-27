@@ -10,11 +10,16 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"
             integrity="sha512-iWiuBS5nt6r60fCz26Nd0Zqe0nbk1ZTIQbl3Kv7kYsX+yKMUFHzjaH2+AnM6vp2Xs+gNmaBAVWJjSmuPw76Efg=="
             crossOrigin="anonymous"></script>
+    <style>
+        .breadcrumb, .breadcrumb .breadcrumb-item, .breadcrumb li.breadcrumb-item a {
+            color: #f35525;
+        }
+    </style>
 @endsection
 
 @section('content')
     <div class="container">
-        <nav aria-label="breadcrumb" class="my-3 mx-5">
+        <nav aria-label="breadcrumb" class="my-3 mx-5 m-lg-0">
             <ol class="breadcrumb fw-bold">
                 <li class="breadcrumb-item">
                     <a href="{{ url('/') }}">
@@ -39,7 +44,7 @@
                     <div class="mb-3 flex-grow-1">
                         <div>
                             <div class="h3 fw-bold d-inline-block">{{ $data->term_qq }}</div>
-                            <span class="text-black-50 fst-italic">
+                            <span class="text-secondary fst-italic">
                                 [eng: {{ $data->term_en }}, рус: {{ $data->term_ru }}]
                             </span>
                         </div>
@@ -60,10 +65,12 @@
                     @endif
                 </div>
                 <div style="text-align: justify;" id="formula">
-                    {{ $data->term_qq }}
-                    <i>
-                        [en: {{ $data->term_en }}, ru: {{ $data->term_ru }}]
-                    </i>
+                    <div class="fw-bold d-inline-block">
+                        {{ $data->term_qq }}
+                        <i>
+                            [en: {{ $data->term_en }}, ru: {{ $data->term_ru }}]
+                        </i>
+                    </div>
                     –
                     {{ $data->katex }}
                 </div>
@@ -77,7 +84,7 @@
                             <div class="col-md-6 mb-2">
                                 <div class="card border-0">
                                     <div class="card-body d-flex justify-content-center">
-                                        <img src="{{ asset('/storage/' . $image->url) }}" alt="" class="w-25">
+                                        <img src="{{ asset('/storage/' . $image->url) }}" alt="" class="w-50">
                                     </div>
                                     <div class="text-center small fw-bold text-black-50">
                                         {{ $i++ }}-súwret.
