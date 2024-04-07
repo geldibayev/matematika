@@ -64,24 +64,22 @@
                             <div class="row">
                                 <div class="col-lg-3">
                                     <div class="counter">
-                                        <h2 class="timer count-title count-number" data-to="{{ $counter['users'] }}"
-                                            data-speed="1000">{{ $counter['users'] }}</h2>
+                                        <h2 class="timer count-title count-number" data-to="12"
+                                            data-speed="1000"></h2>
                                         <p class="count-text mt-2">Paydalanıwshılar</p>
                                     </div>
                                 </div>
                                 <div class="col-lg-3">
                                     <div class="counter">
-                                        <h2 class="timer count-title count-number" data-to="{{ $counter['terms'] }}"
-                                            data-speed="1000">
-                                            {{ $counter['terms'] }}</h2>
+                                        <h2 class="timer count-title count-number" data-to="2113"
+                                            data-speed="1000"></h2>
                                         <p class="count-text mt-2">Terminler</p>
                                     </div>
                                 </div>
                                 <div class="col-lg-3">
                                     <div class="counter">
-                                        <h2 class="timer count-title count-number" data-to="{{ $counter['comments'] }}"
-                                            data-speed="1000">
-                                            {{ $counter['comments'] }}</h2>
+                                        <h2 class="timer count-title count-number" data-to="73"
+                                            data-speed="1000"></h2>
                                         <p class="count-text mt-2">Pikirler</p>
                                     </div>
                                 </div>
