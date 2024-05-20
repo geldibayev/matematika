@@ -21,6 +21,9 @@ class FrontendLoginController extends Controller
             $credentials = $request->validate([
                 'email' => ['required', 'email'],
                 'password' => ['required'],
+            ], [
+                'email' => 'Paydalanıwshı ushın «Elektron pochta» toltırılmaǵan!',
+                'password' => 'Paydalanıwshı ushın «Parol» toltırılmaǵan!',
             ]);
 
             if (Auth::attempt($credentials)) {
