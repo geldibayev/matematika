@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Frontend\FrontendLoginController;
 use App\Http\Controllers\Frontend\IndexController;
 use App\Http\Controllers\Frontend\WordController;
+use App\Http\Controllers\FrontendRegisterController;
 use App\Http\Controllers\TermController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
@@ -22,6 +23,10 @@ Route::post('term/{term_id}/comment', [IndexController::class, 'comment']);
 
 Route::get('login', [FrontendLoginController::class, 'login']);
 Route::post('login', [FrontendLoginController::class, 'login_post']);
+
+Route::get('register', [FrontendRegisterController::class, 'register']);
+Route::post('register', [FrontendRegisterController::class, 'register_post']);
+
 Route::get('/logout', function () {
     Auth::logout();
     return redirect('/');

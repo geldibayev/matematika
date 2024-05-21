@@ -44,6 +44,12 @@
                                     KIRIW
                                 </button>
                             </div>
+
+                            <div class="text-center mt-3">
+                                <a href="{{ url('register') }}" class="btn btn-primary p-2 px-5">
+                                    DIZIMNEN ÓTIW
+                                </a>
+                            </div>
                         </form>
                     </div>
                 </div>
