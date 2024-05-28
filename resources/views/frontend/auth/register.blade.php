@@ -55,8 +55,8 @@
                                 @enderror
                             </div>
                             <div class="text-center">
-                                <button type="submit" class="btn btn-success py-3 w-100">
-                                    KIRIW
+                                <button type="submit" class="btn btn-success py-3 w-100" style="background-color: #f35525">
+                                    DIZIMNEN ÓTIW
                                 </button>
                             </div>
                         </form>

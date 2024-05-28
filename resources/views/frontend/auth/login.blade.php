@@ -40,7 +40,8 @@
                                 <label for="userPassword">Parol</label>
                             </div>
                             <div class="text-center">
-                                <button type="submit" class="btn btn-success py-3 w-100">
+                                <button type="submit" class="btn btn-success py-3 w-100"
+                                        style="background-color: #f35525">
                                     KIRIW
                                 </button>
                             </div>
