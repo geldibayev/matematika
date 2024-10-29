@@ -137,10 +137,11 @@
                     &copy; 2023-{{ date('Y') }}
                 </div>
                 <div>
-                    <a href="https://mathlexicon.uz" class="text-white">Mathlexicon.uz</a>
+                    <a href="https://mathlexicon.uz" target="_blank" class="text-white">Mathlexicon.uz</a>
                 </div>
                 <div>
                     <a href="https://play.google.com/store/apps/details?id=com.karsu.mathematic&pcampaignid=web_share" class="bg-light rounded-circle d-inline-block"
+                       target="_blank"
                        style="width: 35px; height: 35px">
                         <img src="https://cdni.comss.net/logo/gp.png" alt=""
                              style="width: 20px; height: 20px; margin-right: .5em"
