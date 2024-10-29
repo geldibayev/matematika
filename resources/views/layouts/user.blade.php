@@ -48,7 +48,7 @@
                 </div>
             </div>
             <div class="py-1 flex-shrink-1">
-                <a href="#" class="btn btn-outline-primary btn-sm">
+                <a href="https://play.google.com/store/apps/details?id=com.karsu.mathematic&pcampaignid=web_share" class="btn btn-outline-primary btn-sm">
                     <div class="d-flex">
                         <img src="https://cdni.comss.net/logo/gp.png" alt=""
                              style="width: 20px; height: 20px; margin-right: .5em"
@@ -137,10 +137,10 @@
                     &copy; 2023-{{ date('Y') }}
                 </div>
                 <div>
-                    www.mathlexicon.uz
+                    <a href="https://mathlexicon.uz" class="text-white">Mathlexicon.uz</a>
                 </div>
                 <div>
-                    <a href="#" class="bg-light rounded-circle d-inline-block"
+                    <a href="https://play.google.com/store/apps/details?id=com.karsu.mathematic&pcampaignid=web_share" class="bg-light rounded-circle d-inline-block"
                        style="width: 35px; height: 35px">
                         <img src="https://cdni.comss.net/logo/gp.png" alt=""
                              style="width: 20px; height: 20px; margin-right: .5em"
