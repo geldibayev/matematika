@@ -38,6 +38,7 @@ class TermController extends Controller
     {
         $data = $request->validated();
         $data['user_id'] = Auth::user()->getAuthIdentifier();
+        $data['book_id'] = 2; // First book = 1, Second book = 2
         Term::create($data);
         return redirect(route('terms.create'));
     }
