@@ -18,18 +18,26 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $passwords = config('app.seed_passwords');
+
+        foreach ($passwords as $user => $password) {
+            if (blank($password)) {
+                throw new \RuntimeException('SEED_'.strtoupper($user).'_PASSWORD is not set in .env');
+            }
+        }
+
         $this->call([
             RolesSeeder::class,
             TermCategorySeeder::class,
             PermissionSeeder::class,
         ]);
 
-        $super_admin = User::create(['name' => 'Super Admin', 'email' => 'test@example.com', 'password' => 'Super#2024']);
-        $commentator = User::create(['name' => 'Commentator', 'email' => 'comment@gmail.com', 'password' => 'Super#123']);
-        $begench = User::create(['name' => 'begench', 'email' => 'begench@gmail.com', 'password' => 'Begench#2024']);
-        $muhammed = User::create(['name' => 'muhammed', 'email' => 'muhammed@gmail.com', 'password' => 'Muhammed#2024']);
-        $nawriz = User::create(['name' => 'nawriz', 'email' => 'nawriz@gmail.com', 'password' => 'Nawriz#2024']);
-        $damir = User::create(['name' => 'damir', 'email' => 'damir@gmail.com', 'password' => 'Damir#2024']);
+        $super_admin = User::create(['name' => 'Super Admin', 'email' => 'test@example.com', 'password' => $passwords['super_admin']]);
+        $commentator = User::create(['name' => 'Commentator', 'email' => 'comment@gmail.com', 'password' => $passwords['commentator']]);
+        $begench = User::create(['name' => 'begench', 'email' => 'begench@gmail.com', 'password' => $passwords['begench']]);
+        $muhammed = User::create(['name' => 'muhammed', 'email' => 'muhammed@gmail.com', 'password' => $passwords['muhammed']]);
+        $nawriz = User::create(['name' => 'nawriz', 'email' => 'nawriz@gmail.com', 'password' => $passwords['nawriz']]);
+        $damir = User::create(['name' => 'damir', 'email' => 'damir@gmail.com', 'password' => $passwords['damir']]);
 
         $super_admin->assignRole('super_admin');
         $commentator->assignRole('commentator');

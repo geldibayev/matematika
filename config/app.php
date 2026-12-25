@@ -185,4 +185,14 @@ return [
         // 'Example' => App\Facades\Example::class,
     ])->toArray(),
 
+    // Initial account passwords, used only by DatabaseSeeder.
+    'seed_passwords' => [
+        'super_admin' => env('SEED_SUPER_ADMIN_PASSWORD'),
+        'commentator' => env('SEED_COMMENTATOR_PASSWORD'),
+        'begench' => env('SEED_BEGENCH_PASSWORD'),
+        'muhammed' => env('SEED_MUHAMMED_PASSWORD'),
+        'nawriz' => env('SEED_NAWRIZ_PASSWORD'),
+        'damir' => env('SEED_DAMIR_PASSWORD'),
+    ],
+
 ];
