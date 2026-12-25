@@ -48,8 +48,8 @@
                 </div>
             </div>
             <div class="py-1 flex-shrink-1">
-                <a href="https://play.google.com/store/apps/details?id=com.karsu.mathematic&pcampaignid=web_share" class="btn btn-outline-primary btn-sm"
-                   style="--bs-btn-color: #f35525; --bs-btn-border-color: #f35525; --bs-btn-hover-bg: #f35525; --bs-btn-hover-border-color: #f35525; --bs-btn-active-bg: #f35525; --bs-btn-active-border-color: #f35525; --bs-btn-focus-shadow-rgb: 243, 85, 37">
+                <a href="https://play.google.com/store/apps/details?id=com.karsu.mathematic&pcampaignid=web_share" class="btn btn-primary btn-sm"
+                   style="--bs-btn-bg: #f35525; --bs-btn-border-color: #f35525; --bs-btn-hover-bg: #d9441a; --bs-btn-hover-border-color: #d9441a; --bs-btn-active-bg: #d9441a; --bs-btn-active-border-color: #d9441a; --bs-btn-focus-shadow-rgb: 243, 85, 37">
                     <div class="d-flex">
                         <i class="fab fa-google-play me-2 align-self-center"></i>
                         <div class="d-inline-block">PlayMarket</div>
