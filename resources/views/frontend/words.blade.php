@@ -21,7 +21,7 @@
             <div class="card mb-3"
                  style="border: 0; border-left: 2px solid #ddd; border-radius: 0; padding-left: .8em">
                 <ul style="margin-right: 2em">
-                    @foreach($category->terms as $term)
+                    @foreach($category->terms->sortBy(fn ($term) => $term->sortKey(), SORT_STRING) as $term)
                         <li style="list-style: disc;" class="mb-2">
                             <a href="{{ url('/term/' . $term->id) }}">
                                 <div class="d-inline-block fw-bold">

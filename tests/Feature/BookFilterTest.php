@@ -57,4 +57,21 @@ class BookFilterTest extends TestCase
         $this->get("/category/{$this->category->id}?book=2")->assertSee('book=2&amp;page=2', false);
         $this->get("/category/{$this->category->id}?book=2&page=2")->assertSee('qq-test-2-11');
     }
+
+    public function test_lists_are_sorted_by_karakalpak_alphabet(): void
+    {
+        $sorted = ['KAB', 'KAR', 'KÁN', 'KQ', 'KL', 'KOZ', 'KÓB', 'KP', 'KZ', 'KSHA'];
+        $template = Term::where('category_id', $this->category->id)->where('book_id', 1)->first();
+        $template->delete();
+
+        foreach (array_reverse($sorted) as $name) {
+            $template->replicate()->fill([
+                'term_qq' => "$name (sort-test)", 'term_ru' => "ru $name", 'term_en' => "en $name",
+            ])->save();
+        }
+
+        $expected = array_map(fn (string $name) => "$name (sort-test)", $sorted);
+        $this->get('/word-list')->assertSeeInOrder($expected);
+        $this->get("/category/{$this->category->id}")->assertSeeInOrder($expected);
+    }
 }

@@ -8,6 +8,7 @@ use App\Models\Comment;
 use App\Models\Term;
 use App\Models\TermCategory;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 
 class IndexController extends Controller
@@ -100,8 +101,13 @@ class IndexController extends Controller
         $category = TermCategory::where('id', $category_id)->first()->toArray();
         $terms = Term::where('category_id', $category_id)
             ->where('book_id', $book)
-            ->paginate(10)
-            ->withQueryString();
+            ->get(['id', 'term_qq', 'term_ru', 'term_en', 'views'])
+            ->sortBy(fn (Term $term) => $term->sortKey(), SORT_STRING);
+        $page = LengthAwarePaginator::resolveCurrentPage();
+        $terms = new LengthAwarePaginator($terms->forPage($page, 10), $terms->count(), 10, $page, [
+            'path' => $request->url(),
+            'query' => $request->query(),
+        ]);
 
         return view('frontend.category', [
             'category' => $category,

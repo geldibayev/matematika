@@ -12,6 +12,12 @@ class Term extends Model
 {
     use HasFactory;
 
+    /** Karakalpak alphabet in the order used by the printed dictionaries. */
+    private const ALPHABET = [
+        'A', 'Á', 'B', 'D', 'E', 'F', 'G', 'Ǵ', 'H', 'X', 'I', 'Í', 'J', 'K', 'Q', 'L', 'M', 'N', 'Ń', 'O', 'Ó',
+        'P', 'R', 'S', 'T', 'U', 'Ú', 'V', 'W', 'Y', 'Z', 'C', 'SH', 'CH',
+    ];
+
     protected $casts = [
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
@@ -20,6 +26,16 @@ class Term extends Model
     protected $fillable = [
         'term_qq', 'term_en', 'term_ru', 'katex', 'img', 'category_id', 'user_id', 'book_id',
     ];
+
+    /**
+     * Key that sorts terms alphabetically in Karakalpak, which no database collation supports.
+     */
+    public function sortKey(): string
+    {
+        $words = preg_replace('/[^\p{L}]+/u', ' ', mb_strtoupper(str_replace('ı', 'Í', $this->term_qq)));
+
+        return strtr($words, array_combine(self::ALPHABET, array_map(chr(...), range(65, 64 + count(self::ALPHABET)))));
+    }
 
     public function category(): BelongsTo
     {
