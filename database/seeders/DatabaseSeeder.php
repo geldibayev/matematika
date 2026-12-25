@@ -22,7 +22,7 @@ class DatabaseSeeder extends Seeder
 
         foreach ($passwords as $user => $password) {
             if (blank($password)) {
-                throw new \RuntimeException('SEED_'.strtoupper($user).'_PASSWORD is not set in .env');
+                throw new \RuntimeException(strtoupper($user).'_PASSWORD is not set in .env');
             }
         }
 
