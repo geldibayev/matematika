@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -44,6 +43,7 @@ class TermCategorySeeder extends Seeder
             ['category_name' => 'Z', 'created_at' => now(), 'updated_at' => now()],
             ['category_name' => 'C', 'created_at' => now(), 'updated_at' => now()],
             ['category_name' => 'Sh', 'created_at' => now(), 'updated_at' => now()],
+            ['category_name' => 'X', 'created_at' => now(), 'updated_at' => now()],
         ]);
     }
 }

@@ -7,9 +7,7 @@ use App\Models\Comment;
 use App\Models\Term;
 use App\Models\TikzImage;
 use App\Models\User;
-use Database\Factories\UserFactory;
 use Illuminate\Database\Seeder;
-use Spatie\Permission\Models\Role;
 
 class DatabaseSeeder extends Seeder
 {
@@ -46,8 +44,10 @@ class DatabaseSeeder extends Seeder
         $nawriz->assignRole('admin');
         $damir->assignRole('admin');
 
-//        Term::factory()->count(100)->create();
-//        Comment::factory()->count(200)->create();
-//        TikzImage::factory()->count(300)->create();
+        $this->call(TermSeeder::class);
+
+        //        Term::factory()->count(100)->create();
+        //        Comment::factory()->count(200)->create();
+        //        TikzImage::factory()->count(300)->create();
     }
 }
