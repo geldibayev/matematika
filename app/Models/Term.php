@@ -18,7 +18,7 @@ class Term extends Model
     ];
 
     protected $fillable = [
-        'term_qq', 'term_en', 'term_ru', 'katex', 'img', 'category_id', 'user_id'
+        'term_qq', 'term_en', 'term_ru', 'katex', 'img', 'category_id', 'user_id', 'book_id',
     ];
 
     public function category(): BelongsTo

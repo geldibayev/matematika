@@ -28,7 +28,7 @@
                     </a>
                 </li>
                 <li class="breadcrumb-item">
-                    <a href="{{ url('/category/' . $data->category->id) }}">
+                    <a href="{{ url('/category/' . $data->category->id) }}?book={{ $data->book_id }}">
                         &laquo;{{ $data->category->category_name }}&raquo; kategoriya
                     </a>
                 </li>

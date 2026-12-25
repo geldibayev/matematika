@@ -13,6 +13,7 @@
     </div>
 
     <div class="container pt-4">
+        @include('frontend.book_tabs')
         @foreach($categories as $category)
             <div class="card border-0 h4 fw-bold">
                 {{ $category->category_name }}

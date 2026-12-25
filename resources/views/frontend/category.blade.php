@@ -13,7 +13,8 @@
     </div>
 
     <div class="container pt-4">
-        @foreach($terms as $term)
+        @include('frontend.book_tabs')
+        @forelse($terms as $term)
             <a class="column mt-1 mb-1 px-4" href="{{ url('/term/' . $term->id) }}">
                 <div class="text-black">
                     <div class="fw-bold d-inline-block">
@@ -27,7 +28,9 @@
                     {{ $term->views }} márte oqılǵan
                 </div>
             </a>
-        @endforeach
+        @empty
+            <p class="text-center text-secondary">Maǵlıwmat tabılmadı</p>
+        @endforelse
         {{ $terms->links('frontend.pagination') }}
     </div>
 

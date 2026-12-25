@@ -3,28 +3,23 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\TermCollection;
 use App\Http\Resources\TermShowResource;
 use App\Models\Comment;
 use App\Models\Term;
 use App\Models\TermCategory;
-use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\DB;
 
 class IndexController extends Controller
 {
-    public function tex() {
-        
-    }
+    public function tex() {}
 
     public function comment(Request $request, $term_id)
     {
         if (auth()->check()) {
             if (auth()->user()->roles[0]->name != 'user') {
                 if (strlen($request->message)) {
-                    $comment = new Comment();
+                    $comment = new Comment;
                     $comment->term_id = $term_id;
                     $comment->content = $request->message;
                     $comment->user_id = auth()->id();
@@ -32,6 +27,7 @@ class IndexController extends Controller
                 }
             }
         }
+
         return redirect()->back();
     }
 
@@ -58,6 +54,7 @@ class IndexController extends Controller
                 $message = 'Bul termin «Saqlanǵanlar» dizimine qosıldı!';
                 $status = true;
             }
+
             return response()->json([
                 'status' => $status,
                 'message' => $message,
@@ -88,6 +85,7 @@ class IndexController extends Controller
             'views' => $views_count,
         ];
         $terms_data .= "\n]";
+
         return view('frontend.index', [
             'categories' => $categories,
             'term_array' => $terms_data,
@@ -96,13 +94,23 @@ class IndexController extends Controller
         ]);
     }
 
-    public function category($category_id)
+    public function category(Request $request, $category_id)
     {
+        $book = $request->integer('book') === 2 ? 2 : 1;
         $category = TermCategory::where('id', $category_id)->first()->toArray();
-        $terms = Term::where('category_id', $category_id)->paginate(10);
+        $terms = Term::where('category_id', $category_id)
+            ->where('book_id', $book)
+            ->paginate(10)
+            ->withQueryString();
+
         return view('frontend.category', [
             'category' => $category,
             'terms' => $terms,
+            'book' => $book,
+            'book_counts' => Term::where('category_id', $category_id)
+                ->selectRaw('book_id, count(*) as total')
+                ->groupBy('book_id')
+                ->pluck('total', 'book_id'),
         ]);
     }
 
@@ -118,6 +126,7 @@ class IndexController extends Controller
         $fav = DB::table('favorites')
             ->where('user_id', auth()->id())
             ->where('term_id', $term_id)->count();
+
         return view('frontend.term', [
             'data' => new TermShowResource($term),
             'user_role' => $user_role,
