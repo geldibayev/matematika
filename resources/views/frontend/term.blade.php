@@ -1,5 +1,7 @@
 @extends('layouts.user')
 
+@section('title', $data->term_qq)
+
 @section('style')
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"
           integrity="sha512-fHwaWebuwA7NSF5Qg/af4UeDx9XqUpYpOGgubo3yWu+b2IQR4UeQwbb42Ti7gVAjNtVoI/I9TEoYeu9omwcC6g=="
@@ -49,6 +51,7 @@
                             </span>
                         </div>
                         <div class="code small text-black-50">
+                            <span class="badge text-bg-light me-3">{{ \App\Models\Term::BOOKS[$data->book_id] }}</span>
                             <div class="me-3 d-inline-block">
                                 <i class="far fa-eye me-1"></i> {{ $data->views }}
                             </div>
@@ -57,6 +60,14 @@
                                 {{ date('d.m.Y H:i', strtotime($data->created_at)) }}
                             </div>
                         </div>
+                    </div>
+                    <div class="p-2">
+                        <button type="button" class="btn btn-link link-secondary p-0" id="copyTerm" title="Kóshirip alıw"
+                                aria-label="Kóshirip alıw"
+                                data-text="{{ "$data->term_qq [en: $data->term_en, ru: $data->term_ru] – $data->katex" }}"
+                                hidden>
+                            <i class="far fa-copy fa-2x"></i>
+                        </button>
                     </div>
                     @if(auth()->check())
                         <div class="p-2" style="cursor: pointer" onclick="bookmark()">
@@ -72,7 +83,7 @@
                         </i>
                     </div>
                     –
-                    {{ $data->katex }}
+                    {!! $definition !!}
                 </div>
                 <script type="module" src="{{ asset('/frontend/assets/js/katex.js') }}"></script>
                 @if(count($data->images))
@@ -96,8 +107,23 @@
                 @endif
             </div>
         </div>
-        @if(count($data->comments))
-            @if(auth()->check() && $user_role != 'user')
+        <nav class="d-flex justify-content-between gap-3 mb-4" aria-label="Terminler">
+            <div>
+                @if($previous)
+                    <a href="{{ url('/term/' . $previous->id) }}" rel="prev">
+                        <i class="fa fa-arrow-left me-1"></i> {{ $previous->term_qq }}
+                    </a>
+                @endif
+            </div>
+            <div class="text-end">
+                @if($next)
+                    <a href="{{ url('/term/' . $next->id) }}" rel="next">
+                        {{ $next->term_qq }} <i class="fa fa-arrow-right ms-1"></i>
+                    </a>
+                @endif
+            </div>
+        </nav>
+        @if(auth()->check() && $user_role != 'user')
                 <div class="card mb-3">
                     <div class="card-body">
                         <form action="{{ url('/term/'.$data->id.'/comment') }}" method="POST">
@@ -116,7 +142,8 @@
                         </form>
                     </div>
                 </div>
-            @endif
+        @endif
+        @if(count($data->comments))
             <table class="card mb-2">
                 <tr class="card-header">
                     <th colspan="3" class="p-3">
@@ -162,6 +189,15 @@
 @endsection
 @section('script')
     <script>
+        // The clipboard API exists only on HTTPS pages.
+        if (navigator.clipboard) {
+            $('#copyTerm').prop('hidden', false).on('click', function () {
+                navigator.clipboard.writeText(this.dataset.text).then(() => {
+                    $(this).find('i').removeClass('far fa-copy').addClass('fas fa-check');
+                });
+            });
+        }
+
         function bookmark() {
             $.get('{{ url('/term/' . $data->id . '/bookmark') }}').done(function (data) {
                 //alert(data.status)

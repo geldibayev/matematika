@@ -7,6 +7,7 @@ use App\Http\Resources\TermShowResource;
 use App\Models\Comment;
 use App\Models\Term;
 use App\Models\TermCategory;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
@@ -66,33 +67,45 @@ class IndexController extends Controller
     public function index()
     {
         $categories = TermCategory::all()->toArray();
-        $terms = DB::table('terms')
-            ->select('id', 'term_qq', 'term_ru', 'term_en')
-            ->get()->toArray();
-        $terms_data = "[\n";
-        foreach ($terms as $term) {
-            $terms_data .= "{ id: \"$term->id\", karakalpak: \"$term->term_qq\", russian: \"$term->term_qq\", english: \"$term->term_qq\" },";
-        }
         $more = Term::orderBy('views', 'desc')->take(5)->get();
-        $views_count = 0;
-        $views = Term::all();
-        foreach ($views as $view) {
-            $views_count += $view->views;
-        }
         $counter = [
             'users' => DB::table('users')->count(),
             'terms' => DB::table('terms')->count(),
             'comments' => DB::table('comments')->count(),
-            'views' => $views_count,
+            'views' => Term::sum('views'),
         ];
-        $terms_data .= "\n]";
 
         return view('frontend.index', [
             'categories' => $categories,
-            'term_array' => $terms_data,
             'more' => $more,
             'counter' => $counter,
         ]);
+    }
+
+    public function search(Request $request): JsonResponse
+    {
+        $query = $request->validate(['q' => 'required|string|min:2|max:100'])['q'];
+        $like = addcslashes($query, '%_\\').'%';
+
+        $terms = Term::select('id', 'term_qq', 'term_ru', 'term_en', 'book_id')
+            ->selectRaw(
+                'case when ? in (term_qq, term_ru, term_en) then 0
+                    when term_qq like ? or term_ru like ? or term_en like ? then 1 else 2 end as match_rank',
+                [$query, $like, $like, $like]
+            )
+            ->whereAny(['term_qq', 'term_ru', 'term_en'], 'like', "%$like")
+            ->get()
+            ->sortBy(fn (Term $term) => $term->match_rank.$term->sortKey(), SORT_STRING)
+            ->take(20)
+            ->values();
+
+        return response()->json($terms->map(fn (Term $term) => [
+            'url' => url('/term/'.$term->id),
+            'term_qq' => $term->term_qq,
+            'term_ru' => $term->term_ru,
+            'term_en' => $term->term_en,
+            'book' => Term::BOOKS[$term->book_id],
+        ]));
     }
 
     public function category(Request $request, $category_id)
@@ -127,16 +140,26 @@ class IndexController extends Controller
             ->with('images')
             ->with('comments')
             ->with('category')
-            ->first();
+            ->firstOrFail();
         $term->increment('views');
         $fav = DB::table('favorites')
             ->where('user_id', auth()->id())
             ->where('term_id', $term_id)->count();
 
+        $siblings = Term::where('category_id', $term->category_id)
+            ->where('book_id', $term->book_id)
+            ->get(['id', 'term_qq'])
+            ->sortBy(fn (Term $sibling) => $sibling->sortKey(), SORT_STRING)
+            ->values();
+        $position = $siblings->search(fn (Term $sibling) => $sibling->id === $term->id);
+
         return view('frontend.term', [
             'data' => new TermShowResource($term),
             'user_role' => $user_role,
             'bookmark' => $fav ? 'fa' : 'far',
+            'definition' => $term->definitionHtml(),
+            'previous' => $position > 0 ? $siblings[$position - 1] : null,
+            'next' => $siblings[$position + 1] ?? null,
         ]);
     }
 }

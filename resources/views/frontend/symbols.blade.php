@@ -1,5 +1,7 @@
 @extends('layouts.user')
 
+@section('title', 'Matematikalıq belgilewler')
+
 @section('style')
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"
           integrity="sha512-fHwaWebuwA7NSF5Qg/af4UeDx9XqUpYpOGgubo3yWu+b2IQR4UeQwbb42Ti7gVAjNtVoI/I9TEoYeu9omwcC6g=="
@@ -12,17 +14,9 @@
             crossOrigin="anonymous"></script>
 @endsection
 
-@section('content')
+@section('heading', 'MATEMATIKALÍQ BELGILEWLER')
 
-    <div class="video pb-2 pt-5">
-        <div class="container">
-            <div class="section-heading text-center">
-                <h2 class="text-dark" style="text-transform: uppercase">
-                    MATEMATIKALÍQ BELGILEWLER
-                </h2>
-            </div>
-        </div>
-    </div>
+@section('content')
 
     <div class="container pt-4" id="formula">
         Mektep matematika kursında paydalanılatuǵın tiykarǵı simvollar dizimi keltiriledi. Cifrlar hám latın álipbesiniń

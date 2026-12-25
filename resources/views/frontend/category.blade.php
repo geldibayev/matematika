@@ -1,16 +1,10 @@
 @extends('layouts.user')
 
-@section('content')
+@section('title', '«'.$category['category_name'].'» kategoriya')
 
-    <div class="video pb-2 pt-5">
-        <div class="container">
-            <div class="section-heading text-center">
-                <h2 class="text-dark" style="text-transform: uppercase">
-                    «{{ $category['category_name'] }}» kategoriya
-                </h2>
-            </div>
-        </div>
-    </div>
+@section('heading', '«'.$category['category_name'].'» KATEGORIYA')
+
+@section('content')
 
     <div class="container pt-4">
         @include('frontend.book_tabs')
@@ -24,7 +18,7 @@
                         [{{ $term->term_en }}, {{ $term->term_ru }}]
                     </i>
                 </div>
-                <div class="small" style="text-align: justify">
+                <div class="small text-secondary">
                     {{ $term->views }} márte oqılǵan
                 </div>
             </a>

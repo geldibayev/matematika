@@ -1,4 +1,6 @@
 @extends('layouts.user')
+
+@section('title', 'Kiriw')
 @section('style')
     <style>
         @media only screen and (max-width: 768px) {

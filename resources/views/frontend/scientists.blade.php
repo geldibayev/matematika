@@ -1,16 +1,10 @@
 @extends('layouts.user')
 
-@section('content')
+@section('title', 'Matematikalıq alımlar')
 
-    <div class="video pb-2 pt-5">
-        <div class="container">
-            <div class="section-heading text-center">
-                <h2 class="text-dark" style="text-transform: uppercase">
-                    MATEMATIKALÍQ ALÍMLAR
-                </h2>
-            </div>
-        </div>
-    </div>
+@section('heading', 'MATEMATIKALÍQ ALÍMLAR')
+
+@section('content')
 
     <div class="container pt-4" style="text-align: justify;">
         <div style="margin-bottom: .5cm">

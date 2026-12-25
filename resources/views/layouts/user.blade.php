@@ -3,14 +3,15 @@
 <head>
     <meta charSet="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <title>QQ MATH LEXICON</title>
+    <title>@hasSection('title')@yield('title') – MathLexicon @else MathLexicon – Qaraqalpaqsha matematikalıq sózlik @endif</title>
     <link rel="stylesheet" href="https://unpkg.com/swiper@7/swiper-bundle.min.css"/>
     <link rel="preconnect" href="https://fonts.bunny.net"/>
     <link rel="stylesheet" href="{{ asset('/frontend/assets/css/templatemo-villa-agency.css') }}"/>
     <link rel="stylesheet" href="{{ asset('/frontend/assets/css/owl.css') }}"/>
     <link rel="stylesheet" href="{{ asset('/frontend/assets/css/animate.css') }}"/>
-    <link rel="stylesheet" href="{{ asset('/frontend/assets/css/style.css') }}"/>
     <link rel="stylesheet" href="{{ asset('/frontend/vendor/bootstrap/css/bootstrap.min.css') }}"/>
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=inter:400,400i,600,700&display=swap"/>
+    <link rel="stylesheet" href="{{ asset('/frontend/assets/css/style.css') }}"/>
     <style>
         @font-face {
             font-family: "Jura";
@@ -23,7 +24,7 @@
           crossOrigin="anonymous" referrerPolicy="no-referrer"/>
     @yield('style')
 </head>
-<body style="font-family: 'Jura', sans-serif; font-size: 14pt">
+<body>
 
 <div id="js-preloader" class="js-preloader">
     <div class="preloader-inner">
@@ -48,8 +49,7 @@
                 </div>
             </div>
             <div class="py-1 flex-shrink-1">
-                <a href="https://play.google.com/store/apps/details?id=com.karsu.mathematic&pcampaignid=web_share" class="btn btn-primary btn-sm"
-                   style="--bs-btn-bg: #f35525; --bs-btn-border-color: #f35525; --bs-btn-hover-bg: #d9441a; --bs-btn-hover-border-color: #d9441a; --bs-btn-active-bg: #d9441a; --bs-btn-active-border-color: #d9441a; --bs-btn-focus-shadow-rgb: 243, 85, 37">
+                <a href="https://play.google.com/store/apps/details?id=com.karsu.mathematic&pcampaignid=web_share" class="btn btn-primary btn-sm">
                     <div class="d-flex">
                         <i class="fab fa-google-play me-2 align-self-center"></i>
                         <div class="d-inline-block">PlayMarket</div>
@@ -68,29 +68,29 @@
             </h2>
             <ul class="nav">
                 <li>
-                    <a href="{{ url('/') }}" @if(Request::is('/')) class="active fw-bold" @endif>
-                        BAS MENYU
+                    <a href="{{ url('/') }}" @if(Request::is('/')) class="active" aria-current="page" @endif>
+                        Bas menyu
                     </a>
                 </li>
                 <li>
                     <a href="{{ url('/word-list') }}"
-                       @if(Request::is('word-list') || Request::is('category*') || Request::is('term*')) class="active fw-bold" @endif>
-                        TERMINLER
+                       @if(Request::is('word-list') || Request::is('category*') || Request::is('term*')) class="active" aria-current="page" @endif>
+                        Terminler
                     </a>
                 </li>
                 <li>
-                    <a href="{{ url('/symbols') }}" @if(Request::is('symbols')) class="active fw-bold" @endif>
-                        BELGILEWLER
+                    <a href="{{ url('/symbols') }}" @if(Request::is('symbols')) class="active" aria-current="page" @endif>
+                        Belgilewler
                     </a>
                 </li>
                 <li>
-                    <a href="{{ url('/scientists') }}" @if(Request::is('scientists')) class="active fw-bold" @endif>
-                        ALÍMLAR
+                    <a href="{{ url('/scientists') }}" @if(Request::is('scientists')) class="active" aria-current="page" @endif>
+                        Alımlar
                     </a>
                 </li>
                 <li>
-                    <a href="{{ url('/about') }}" @if(Request::is('about')) class="active fw-bold" @endif>
-                        JOYBAR HAQQÍNDA
+                    <a href="{{ url('/about') }}" @if(Request::is('about')) class="active" aria-current="page" @endif>
+                        Joybar haqqında
                     </a>
                 </li>
                 <li>
@@ -98,18 +98,18 @@
                         @if(auth()->user()->roles[0]->name == 'super_admin')
                             <a href="{{ asset('/admin') }}">
                                 <i class="fas fa-user-tie"></i>
-                                ADMIN PANEL
+                                Admin panel
                             </a>
                         @else
                             <a href="{{ asset('/logout') }}">
                                 <i class="fas fa-user"></i>
-                                SHÍǴÍW
+                                Shıǵıw
                             </a>
                         @endif
                     @else
                         <a href="{{ asset('/login') }}">
                             <i class="fas fa-sign-in-alt"></i>
-                            KIRIW
+                            Kiriw
                         </a>
                     @endif
                 </li>
@@ -121,17 +121,19 @@
     </div>
 </header>
 
+@include('frontend.search')
+
 @yield('content')
 
 <footer>
     <div class="container pt-4 text-light small">
         <div class="row">
-            <div class="col-4 text-center">
+            <div class="col-md-4 text-center">
                 IZ-2020082938 – Matematika fanidan Qoraqalpoq tilidagi izohli lug‘at va uning onlayn-paltformasini
                 yaratish
             </div>
-            <div class="col-4 text-center"></div>
-            <div class="col-4 text-center mb-3" style="text-align: right">
+            <div class="col-md-4"></div>
+            <div class="col-md-4 text-center mb-3" style="text-align: right">
                 <div>
                     &copy; 2023-{{ date('Y') }}
                 </div>
@@ -151,6 +153,7 @@
 </footer>
 <script src="{{ asset('frontend/vendor/jquery/jquery.min.js') }}"></script>
 <script src="{{ asset('frontend/vendor/bootstrap/js/bootstrap.min.js') }}"></script>
+<script src="{{ asset('frontend/assets/js/search.js') }}"></script>
 @yield('script')
 <script src="{{ asset('frontend/assets/js/isotope.min.js') }}"></script>
 <script src="{{ asset('frontend/assets/js/owl-carousel.js') }}"></script>

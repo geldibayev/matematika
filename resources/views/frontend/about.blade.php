@@ -1,16 +1,10 @@
 @extends('layouts.user')
 
-@section('content')
+@section('title', 'Joybar haqqında')
 
-    <div class="video pb-2 pt-5">
-        <div class="container">
-            <div class="section-heading text-center">
-                <h2 class="text-dark" style="text-transform: uppercase">
-                    JOYBAR HAQQÍNDA
-                </h2>
-            </div>
-        </div>
-    </div>
+@section('heading', 'JOYBAR HAQQÍNDA')
+
+@section('content')
 
     <div class="container pt-4" style="text-align: justify">
         IZ-2020082938-“ Matematika fanidan qoraqalpoq tilidagi izohli lug‘at va uning onlayn-platformasini yaratish”

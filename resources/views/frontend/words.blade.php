@@ -1,21 +1,20 @@
 @extends('layouts.user')
 
-@section('content')
+@section('title', 'Terminler')
 
-    <div class="video pb-2 pt-5">
-        <div class="container">
-            <div class="section-heading text-center">
-                <h2 class="text-dark" style="text-transform: uppercase">
-                    Terminler
-                </h2>
-            </div>
-        </div>
-    </div>
+@section('heading', 'TERMINLER')
+
+@section('content')
 
     <div class="container pt-4">
         @include('frontend.book_tabs')
+        <nav class="letter-bar mb-3" aria-label="Háripler">
+            @foreach($categories as $category)
+                <a href="#letter-{{ $category->id }}">{{ $category->category_name }}</a>
+            @endforeach
+        </nav>
         @foreach($categories as $category)
-            <div class="card border-0 h4 fw-bold">
+            <div class="card border-0 h4 fw-bold letter-heading" id="letter-{{ $category->id }}">
                 {{ $category->category_name }}
             </div>
             <div class="card mb-3"

@@ -1,4 +1,6 @@
 @extends('layouts.user')
+
+@section('title', 'Dizimnen ótiw')
 @section('style')
     <style>
         @media only screen and (max-width: 768px) {

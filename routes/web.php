@@ -7,10 +7,12 @@ use App\Http\Controllers\Frontend\WordController;
 use App\Http\Controllers\FrontendRegisterController;
 use App\Http\Controllers\TermController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\WebViewController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [IndexController::class, 'index']);
+Route::get('/search', [IndexController::class, 'search'])->name('search');
 Route::get('/tex', [IndexController::class, 'tex']);
 Route::get('/word-list', [WordController::class, 'word_list']);
 Route::get('/symbols', [WordController::class, 'symbols']);
@@ -29,6 +31,7 @@ Route::post('register', [FrontendRegisterController::class, 'register_post']);
 
 Route::get('/logout', function () {
     Auth::logout();
+
     return redirect('/');
 });
 
@@ -51,4 +54,4 @@ Route::group(['prefix' => 'admin'], function () {
     });
 });
 
-Route::get('web-view/{term}', [\App\Http\Controllers\WebViewController::class, 'index']);
+Route::get('web-view/{term}', [WebViewController::class, 'index']);
