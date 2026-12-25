@@ -36,6 +36,10 @@
                         <td>{{ $term->category->category_name }}</td>
                     </tr>
                     <tr>
+                        <th>Kitap:</th>
+                        <td>{{ \App\Models\Term::BOOKS[$term->book_id] }}</td>
+                    </tr>
+                    <tr>
                         <td colspan="2" id="formula">{{ $term->katex }}</td>
                     </tr>
                     @if(!$term->images->isEmpty())

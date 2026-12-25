@@ -15,6 +15,7 @@
             'ID',
             'Termin atı',
             'Kategoriyası',
+            'Kitap',
             'Kim tárepinen kiritilgen',
             'Jaratılǵan sáne',
             'Aqırǵı jańalanǵan sáne',
@@ -23,7 +24,7 @@
 
         $config = [
             'order' => [[1, 'asc']],
-            'columns' => [null, null, null, null, null, null, ['orderable' => false]],
+            'columns' => [null, null, null, null, null, null, null, ['orderable' => false]],
             'language' => config('datatable'),
         ];
     @endphp
@@ -33,6 +34,7 @@
                 <td>{{ $row->id }}</td>
                 <td data-order="{{ $loop->index }}">{{ $row->term_qq }}</td>
                 <td>{{ $row->category->category_name }}</td>
+                <td>{{ \App\Models\Term::BOOKS[$row->book_id] }}</td>
                 <td>{{ $row->user->name }}</td>
                 <td>{{ $row->created_at->format('d.m.Y, H:i:s') }}</td>
                 <td>{{ $row->updated_at->format('d.m.Y, H:i:s') }}</td>

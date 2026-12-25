@@ -2,8 +2,10 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Term;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 class StoreTermRequest extends FormRequest
 {
@@ -18,7 +20,7 @@ class StoreTermRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array|string>
+     * @return array<string, ValidationRule|array|string>
      */
     public function rules(): array
     {
@@ -27,9 +29,11 @@ class StoreTermRequest extends FormRequest
             'term_ru' => 'required|max:255|unique:terms',
             'term_en' => 'required|max:255|unique:terms',
             'category_id' => 'required|exists:term_categories,id',
-            'katex' => 'required'
+            'book_id' => ['required', Rule::in(array_keys(Term::BOOKS))],
+            'katex' => 'required',
         ];
     }
+
     /**
      * Custom message for validation
      *
@@ -48,6 +52,8 @@ class StoreTermRequest extends FormRequest
             'term_en.max' => 'Simvollardıń maksimal sanı 255',
             'term_en.unique' => 'Termin bazaǵa kiritilgen',
             'category_id.required' => 'Maǵlıwmat kiritiliwi shárt',
+            'book_id.required' => 'Maǵlıwmat kiritiliwi shárt',
+            'book_id.in' => 'Kitap nadurıs saylanǵan',
             'katex.required' => 'Maǵlıwmat kiritiliwi shárt',
         ];
     }

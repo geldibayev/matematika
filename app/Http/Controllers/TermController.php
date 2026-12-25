@@ -17,7 +17,9 @@ class TermController extends Controller
      */
     public function index()
     {
-        $data['terms'] = Term::all()->sortBy(fn (Term $term) => $term->sortKey(), SORT_STRING);
+        $data['terms'] = Term::with(['category', 'user:id,name'])
+            ->get(['id', 'term_qq', 'category_id', 'book_id', 'user_id', 'created_at', 'updated_at'])
+            ->sortBy(fn (Term $term) => $term->sortKey(), SORT_STRING);
 
         return view('admin.term.index', $data);
     }
@@ -39,10 +41,9 @@ class TermController extends Controller
     {
         $data = $request->validated();
         $data['user_id'] = Auth::user()->getAuthIdentifier();
-        $data['book_id'] = 2; // First book = 1, Second book = 2
         Term::create($data);
 
-        return redirect(route('terms.create'));
+        return redirect(route('terms.create'))->withInput($request->only('book_id'));
     }
 
     /**

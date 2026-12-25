@@ -30,6 +30,11 @@
                             <option value="{{ $category->id }}">{{ $category->category_name }}</option>
                         @endforeach
                     </x-adminlte-select2>
+                    <x-adminlte-select name="book_id" label="Kitaptı saylań:" fgroup-class="col-md-3">
+                        @foreach(\App\Models\Term::BOOKS as $number => $title)
+                            <option value="{{ $number }}" @selected(old('book_id', 2) == $number)>{{ $title }}</option>
+                        @endforeach
+                    </x-adminlte-select>
                 </div>
                 <div class="row">
                     <x-adminlte-textarea name="katex" rows=10 label="Tiykarǵı tekstti kiritiń:" fgroup-class="col-md-12"
