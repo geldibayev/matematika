@@ -48,11 +48,10 @@
                 </div>
             </div>
             <div class="py-1 flex-shrink-1">
-                <a href="https://play.google.com/store/apps/details?id=com.karsu.mathematic&pcampaignid=web_share" class="btn btn-outline-primary btn-sm">
+                <a href="https://play.google.com/store/apps/details?id=com.karsu.mathematic&pcampaignid=web_share" class="btn btn-outline-primary btn-sm"
+                   style="--bs-btn-color: #f35525; --bs-btn-border-color: #f35525; --bs-btn-hover-bg: #f35525; --bs-btn-hover-border-color: #f35525; --bs-btn-active-bg: #f35525; --bs-btn-active-border-color: #f35525; --bs-btn-focus-shadow-rgb: 243, 85, 37">
                     <div class="d-flex">
-                        <img src="https://cdni.comss.net/logo/gp.png" alt=""
-                             style="width: 20px; height: 20px; margin-right: .5em"
-                             class="d-inline">
+                        <i class="fab fa-google-play me-2 align-self-center"></i>
                         <div class="d-inline-block">PlayMarket</div>
                     </div>
                 </a>
@@ -140,12 +139,10 @@
                     <a href="https://mathlexicon.uz" target="_blank" class="text-white">Mathlexicon.uz</a>
                 </div>
                 <div>
-                    <a href="https://play.google.com/store/apps/details?id=com.karsu.mathematic&pcampaignid=web_share" class="bg-light rounded-circle d-inline-block"
-                       target="_blank"
-                       style="width: 35px; height: 35px">
-                        <img src="https://cdni.comss.net/logo/gp.png" alt=""
-                             style="width: 20px; height: 20px; margin-right: .5em"
-                             class="mx-1 my-2">
+                    <a href="https://play.google.com/store/apps/details?id=com.karsu.mathematic&pcampaignid=web_share" class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center"
+                       target="_blank" aria-label="PlayMarket"
+                       style="width: 35px; height: 35px; color: #f35525">
+                        <i class="fab fa-google-play"></i>
                     </a>
                 </div>
             </div>
