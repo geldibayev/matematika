@@ -6,6 +6,7 @@ use App\Models\Term;
 use App\Models\TermCategory;
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\Gate;
 use Tests\TestCase;
 
 class BookFilterTest extends TestCase
@@ -73,5 +74,14 @@ class BookFilterTest extends TestCase
         $expected = array_map(fn (string $name) => "$name (sort-test)", $sorted);
         $this->get('/word-list')->assertSeeInOrder($expected);
         $this->get("/category/{$this->category->id}")->assertSeeInOrder($expected);
+
+        $names = $this->getJson("/api/category/{$this->category->id}")->assertOk()->json('data.*.term_qq');
+        $this->assertSame($expected, array_values(array_intersect($names, $expected)));
+
+        $names = $this->getJson('/api/search?search=K')->assertOk()->json('data.*.term_qq');
+        $this->assertSame($expected, array_values(array_intersect($names, $expected)));
+
+        Gate::before(fn () => true);
+        $this->actingAs($template->user)->get('/admin/terms')->assertOk()->assertSeeInOrder($expected);
     }
 }

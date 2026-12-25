@@ -22,7 +22,7 @@
         ];
 
         $config = [
-            'order' => [[0, 'asc']],
+            'order' => [[1, 'asc']],
             'columns' => [null, null, null, null, null, null, ['orderable' => false]],
             'language' => config('datatable'),
         ];
@@ -31,7 +31,7 @@
         @foreach($terms as $row)
             <tr>
                 <td>{{ $row->id }}</td>
-                <td>{{ $row->term_qq }}</td>
+                <td data-order="{{ $loop->index }}">{{ $row->term_qq }}</td>
                 <td>{{ $row->category->category_name }}</td>
                 <td>{{ $row->user->name }}</td>
                 <td>{{ $row->created_at->format('d.m.Y, H:i:s') }}</td>

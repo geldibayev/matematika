@@ -19,6 +19,7 @@ class TermController extends Controller
     public function index(): ResourceCollection
     {
         $terms = Term::orderBy('views', 'desc')->with('images')->get();
+
         return TermResource::collection($terms);
     }
 
@@ -28,20 +29,23 @@ class TermController extends Controller
     public function show(Term $term)
     {
         $term->increment('views');
+
         return new TermShowResource($term);
     }
 
     public function search(Request $request)
     {
         $search = $request->input('search');
-        $terms = Term::where('term_qq', 'like', $search . '%')
-            ->orWhere('term_ru', 'like', $search . '%')
-            ->orWhere('term_en', 'like', $search . '%')
-            ->get();
+        $terms = Term::where('term_qq', 'like', $search.'%')
+            ->orWhere('term_ru', 'like', $search.'%')
+            ->orWhere('term_en', 'like', $search.'%')
+            ->get()
+            ->sortBy(fn (Term $term) => $term->sortKey(), SORT_STRING)
+            ->values();
 
         if ($terms->isEmpty()) {
             return response()->json([
-                'message' => 'Maǵlıwmat tabılmadı'
+                'message' => 'Maǵlıwmat tabılmadı',
             ], 404);
         }
 
@@ -50,12 +54,15 @@ class TermController extends Controller
 
     public function category(Request $request, $category_id)
     {
-        $terms = Term::where('category_id', $category_id)->get();
+        $terms = Term::where('category_id', $category_id)->get()
+            ->sortBy(fn (Term $term) => $term->sortKey(), SORT_STRING)
+            ->values();
         if ($terms->isEmpty()) {
             return response()->json([
-                'message' => 'Maǵlıwmat tabılmadı'
+                'message' => 'Maǵlıwmat tabılmadı',
             ], 404);
         }
+
         return new TermCollection($terms);
     }
 

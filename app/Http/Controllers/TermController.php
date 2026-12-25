@@ -8,7 +8,6 @@ use App\Http\Requests\UpdateTermRequest;
 use App\Models\Term;
 use App\Models\TermCategory;
 use App\Models\TikzImage;
-use http\Env\Request;
 use Illuminate\Support\Facades\Auth;
 
 class TermController extends Controller
@@ -18,7 +17,8 @@ class TermController extends Controller
      */
     public function index()
     {
-        $data['terms'] = Term::all();
+        $data['terms'] = Term::all()->sortBy(fn (Term $term) => $term->sortKey(), SORT_STRING);
+
         return view('admin.term.index', $data);
     }
 
@@ -28,6 +28,7 @@ class TermController extends Controller
     public function create()
     {
         $data['categories'] = TermCategory::all();
+
         return view('admin.term.create', $data);
     }
 
@@ -40,6 +41,7 @@ class TermController extends Controller
         $data['user_id'] = Auth::user()->getAuthIdentifier();
         $data['book_id'] = 2; // First book = 1, Second book = 2
         Term::create($data);
+
         return redirect(route('terms.create'));
     }
 
@@ -49,6 +51,7 @@ class TermController extends Controller
     public function show(Term $term)
     {
         $data['term'] = $term;
+
         return view('admin.term.show', $data);
     }
 
@@ -59,6 +62,7 @@ class TermController extends Controller
     {
         $data['term'] = $term;
         $data['categories'] = TermCategory::all();
+
         return view('admin.term.edit', $data);
     }
 
@@ -68,6 +72,7 @@ class TermController extends Controller
     public function update(UpdateTermRequest $request, Term $term)
     {
         $term->update($request->validated());
+
         return redirect(route('terms.index'));
     }
 
@@ -77,6 +82,7 @@ class TermController extends Controller
     public function destroy(Term $term)
     {
         $term->delete();
+
         return redirect(route('terms.index'));
     }
 
@@ -94,12 +100,14 @@ class TermController extends Controller
                 'term_id' => $term->id,
             ]);
         }
+
         return redirect(route('terms.image.get', $term));
     }
 
     public function deleteImage(Term $term, TikzImage $img)
     {
         $img->delete();
+
         return redirect(route('terms.image.get', $term));
     }
 }
