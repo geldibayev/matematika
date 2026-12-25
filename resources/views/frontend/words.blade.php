@@ -17,8 +17,7 @@
             <div class="card border-0 h4 fw-bold letter-heading" id="letter-{{ $category->id }}">
                 {{ $category->category_name }}
             </div>
-            <div class="card mb-3"
-                 style="border: 0; border-left: 2px solid #ddd; border-radius: 0; padding-left: .8em">
+            <div class="card border-0 mb-3">
                 <ul style="margin-right: 2em">
                     @foreach($category->terms->sortBy(fn ($term) => $term->sortKey(), SORT_STRING) as $term)
                         <li style="list-style: disc;" class="mb-2">
