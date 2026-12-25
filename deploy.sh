@@ -8,6 +8,8 @@ php artisan down
 
 git pull
 
+composer install --no-dev --optimize-autoloader --no-interaction
+
 php artisan optimize:clear
 
 php artisan optimize

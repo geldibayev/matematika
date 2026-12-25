@@ -7,8 +7,8 @@
         "watch": "browser-sync start --proxy http://127.0.0.1:8000 --files **/*.php --no-notify"
     },
     "devDependencies": {
-        "axios": "^1.1.2",
-        "laravel-vite-plugin": "^0.8.0",
-        "vite": "^4.0.0"
+        "axios": "^1.23.0",
+        "laravel-vite-plugin": "^3.2.2",
+        "vite": "^8.4.6"
     }
 }
