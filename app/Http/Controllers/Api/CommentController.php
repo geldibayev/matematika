@@ -9,6 +9,7 @@ use App\Http\Resources\CommentListResource;
 use App\Http\Resources\CommentResource;
 use App\Models\Comment;
 use App\Models\Term;
+use Illuminate\Support\Facades\Gate;
 
 class CommentController extends Controller
 {
@@ -16,6 +17,7 @@ class CommentController extends Controller
     {
         return CommentListResource::collection($term->comments);
     }
+
     /**
      * Store a newly created resource in storage.
      */
@@ -24,6 +26,7 @@ class CommentController extends Controller
         $data = $request->validated();
         $data['user_id'] = auth()->user()->id;
         $comment = Comment::create($data);
+
         return response()->json(['message' => 'Komment jaratildi', 'comment' => new CommentResource($comment)], 201);
     }
 
@@ -32,7 +35,9 @@ class CommentController extends Controller
      */
     public function update(UpdateCommentRequest $request, Comment $comment)
     {
+        Gate::authorize('update', $comment);
         $comment->update($request->validated());
+
         return response()->json(['message' => 'Komment jańalandi', 'comment' => new CommentResource($comment)], 201);
     }
 
@@ -41,7 +46,9 @@ class CommentController extends Controller
      */
     public function destroy(Comment $comment)
     {
+        Gate::authorize('delete', $comment);
         $comment->delete();
+
         return response()->json(['message' => 'Komment óshirildi']);
     }
 }
